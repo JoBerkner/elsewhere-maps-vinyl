@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.deezer.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.mzstatic.com https://tile.openstreetmap.org; connect-src 'self' https://open.spotify.com https://www.youtube.com https://soundcloud.com https://itunes.apple.com https://musicbrainz.org https://photon.komoot.io https://*.functions.fnc.fr-par.scw.cloud">
+<title>Vinyl Music Map · Elsewhere Maps</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css?v=20261228o">
+</head>
+<body>
+<button class="musik-knopf" id="musik" aria-pressed="false"><svg class="platte" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1d1b19"/><circle cx="12" cy="12" r="8.6" fill="none" stroke="#3a3632" stroke-width=".6"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#3a3632" stroke-width=".6"/><path d="M4.2 7.5A9 9 0 0 1 9 3.5" fill="none" stroke="#8a847c" stroke-width="1" stroke-linecap="round"/><circle cx="12" cy="12" r="4.2" fill="var(--akzent)"/><path d="M12 7.8A4.2 4.2 0 0 1 16.2 12H12z" fill="#fff" opacity=".35"/><circle cx="12" cy="12" r=".9" fill="#1d1b19"/><g class="platte-note"><path d="M12.4 15.4V4.3c2 .7 4.2 2.2 4.6 4.9" fill="none" stroke="#1d1b19" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9.6" cy="15.9" rx="3.2" ry="2.3" transform="rotate(-22 9.6 15.9)" fill="#1d1b19" stroke="#1d1b19" stroke-width="1.1"/><path d="M12.4 15.4V4.3c2 .7 4.2 2.2 4.6 4.9" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9.6" cy="15.9" rx="3.2" ry="2.3" transform="rotate(-22 9.6 15.9)" fill="#fff"/></g></svg><span id="musik-text"></span></button>
+<a class="marke" id="marke" href="https://elsewhere-maps.com" target="_blank" rel="noopener" title="elsewhere-maps.com"><img src="img/logo.svg" alt="Elsewhere Maps"></a>
+<div class="sprache" id="sprache"><button data-sprache="en">EN</button><button data-sprache="de">DE</button></div>
+<header class="kopf">
+  <span class="marke-platz" id="marke-platz" aria-hidden="true"></span>
+  <span class="produkt">Vinyl Music Map</span>
+  <span class="testphase info-bubble" id="testphase" tabindex="0" role="button" hidden><span data-t="testphase"></span><span class="ib-tip" role="tooltip" data-t="testphase_info"></span></span>
+  <nav class="schritte" aria-label="Steps">
+    <button data-schritt="0"><span>1</span><em data-t="s_karte"></em></button>
+    <button data-schritt="1"><span>2</span><em data-t="s_songs"></em></button>
+    <button data-schritt="2"><span>3</span><em data-t="s_texte"></em></button>
+    <button data-schritt="3"><span>4</span><em data-t="s_farben"></em></button>
+    <button data-schritt="4"><span>5</span><em data-t="s_pruefen"></em></button>
+  </nav>
+  <span class="musik-platz" id="musik-platz" aria-hidden="true"></span>
+  <audio id="musik-audio" src="audio/hintergrund.m4a" loop preload="none"></audio>
+  <button class="hilfe-knopf" id="intro-oeffnen" aria-label="help">?</button>
+  <span class="sprache-platz" id="sprache-platz" aria-hidden="true"></span>
+</header>
+
+<main class="raster">
+<section class="panel" id="panel">
+
+  <section class="schritt" data-schritt="0">
+    <h1 data-t="h_karte"></h1><p class="lead" data-t="l_karte"></p>
+    <div class="feldbox" data-feld="kartenart">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_kartenart"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <p class="hilfe" data-t="kartenart_hilfe"></p>
+        <div class="karten-band" id="kartenarten"></div>
+        <div class="karten-nav"><button class="pfeil-k" id="karten-zurueck" aria-label="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="bubbles" id="karten-bubbles"></div><button class="pfeil-k" id="karten-vor" aria-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+    </div>
+    <div class="feldbox" data-feld="mitte">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_mitte"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <div class="kartenwahl">
+          <div class="kw-karte" id="ausschnitt-karte"></div>
+          <div class="kw-suche suchfeld"><input id="mitte-suche" type="search" autocomplete="off" data-ph="mitte_ph"><ul class="treffer" id="mitte-treffer"></ul></div>
+        </div>
+        <div class="regler zoomregler"><label for="mitte-zoom" data-t="zoom_l"></label><input id="mitte-zoom" type="range" min="1" max="10" step="0.05" value="1"><output id="mitte-zoom-wert"></output></div>
+        <p class="hilfe" data-t="ausschnitt_hilfe"></p>
+        <div class="chips" id="mitte-vorlagen"></div>
+        <details class="koord"><summary data-t="koordinaten"></summary>
+          <div class="zeile"><label class="klein">Lat <input id="mitte-lat" type="number" step="0.01" min="-90" max="90"></label><label class="klein">Lon <input id="mitte-lon" type="number" step="0.01" min="-180" max="180"></label><button class="knopf mini" id="mitte-koord" data-t="uebernehmen"></button></div>
+        </details>
+        <div class="fertig-zeile"><span class="hilfe" id="mitte-info"></span><button class="knopf haupt mini" id="mitte-ok" data-t="ausschnitt_ok"></button></div>
+      </div>
+    </div>
+    <div class="feldbox" data-feld="grenzen">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_grenzen"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt"><p class="hilfe" data-t="grenzen_hilfe"></p><div class="wahl bild" id="grenzen-wahl"><button data-wert="ja"><img src="img/optionen/grenzen_ja.jpg" alt="" loading="lazy" width="240" height="240"><span data-t="grenzen_ja"></span></button><button data-wert="nein"><img src="img/optionen/grenzen_nein.jpg" alt="" loading="lazy" width="240" height="240"><span data-t="grenzen_nein"></span></button></div></div>
+    </div>
+    <div class="feldbox" data-feld="gewaesser">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_gewaesser"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt"><p class="hilfe" data-t="gewaesser_hilfe"></p><div class="wahl bild" id="gewaesser-wahl"><button data-wert="ja"><img src="img/optionen/gewaesser_ja.jpg" alt="" loading="lazy" width="240" height="240"><span data-t="gewaesser_ja"></span></button><button data-wert="nein"><img src="img/optionen/gewaesser_nein.jpg" alt="" loading="lazy" width="240" height="240"><span data-t="gewaesser_nein"></span></button></div></div>
+    </div>
+    <div class="feldbox" data-feld="loch">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_loch"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt"><p class="hilfe" data-t="loch_hilfe"></p><div class="wahl bild" id="loch-wahl"><button data-wert="aus"><img src="img/optionen/loch_aus.jpg" alt="" loading="lazy" width="240" height="240"><span data-t="loch_aus"></span></button><button data-wert="an"><img src="img/optionen/loch_an.jpg" alt="" loading="lazy" width="240" height="240"><span data-t="loch_an"></span></button></div></div>
+    </div>
+  </section>
+
+  <section class="schritt" data-schritt="1">
+    <h1 data-t="h_songs"></h1><p class="lead" data-t="l_songs"></p>
+    <div class="feldbox" data-feld="songs">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_songs"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <div class="ideen"><p class="mini-titel" data-t="ideen_l"></p><ul><li data-t="idee_1"></li><li data-t="idee_2"></li><li data-t="idee_3"></li><li data-t="idee_4"></li><li data-t="idee_5"></li></ul></div>
+        <div class="wahl" id="songs-modus"><button data-wert="songs" data-t="modus_songs"></button><button data-wert="leer" data-t="modus_leer"></button></div>
+        <div id="songs-bereich">
+          <div class="liste-kopf"><h3 data-t="deine_songs"></h3><span class="zaehler" id="song-zaehler"></span></div>
+          <div id="ueberlapp" class="ueberlapp" hidden></div>
+          <ol class="songliste" id="songliste"></ol>
+          <button class="knopf ort-dazu" id="ort-dazu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-t="ort_dazu"></span></button>
+          <div class="fertig-zeile"><span class="hilfe" id="songs-hinweis"></span><button class="knopf haupt mini" id="songs-ok" data-t="songs_ok"></button></div>
+        </div>
+      </div>
+    </div>
+    <div class="feldbox" data-feld="gruppen">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_gruppen"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <p class="hilfe" data-t="gruppen_hilfe"></p>
+        <div class="wahl" id="gruppen-modus"><button data-wert="nein" data-t="gruppen_nein"></button><button data-wert="ja" data-t="gruppen_ja"></button></div>
+        <div id="gruppen-bereich">
+          <div class="liste-kopf"><h3 data-t="deine_gruppen"></h3><span class="zaehler" id="gruppen-zaehler"></span></div>
+          <div id="gruppenliste"></div>
+          <button class="knopf ort-dazu" id="gruppe-dazu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-t="gruppe_dazu"></span></button>
+          <div class="fertig-zeile"><span></span><span class="ok-huelle" id="gruppen-ok-huelle"><button class="knopf haupt mini" id="gruppen-ok" data-t="uebernehmen"></button></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="feldbox" data-feld="sequenzen">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_sequenzen"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <p class="hilfe" data-t="seq_hilfe"></p>
+        <div class="wahl" id="seq-modus"><button data-wert="nein" data-t="seq_nein"></button><button data-wert="ja" data-t="seq_ja"></button></div>
+        <div id="seq-bereich">
+          <div class="liste-kopf"><h3 data-t="deine_seq"></h3><span class="zaehler" id="seq-zaehler"></span></div>
+          <div id="seqliste"></div>
+          <button class="knopf ort-dazu" id="seq-dazu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-t="seq_dazu"></span></button>
+          <div class="fertig-zeile"><span></span><span class="ok-huelle" id="seq-ok-huelle"><button class="knopf haupt mini" id="seq-ok" data-t="uebernehmen"></button></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="feldbox" data-feld="inhalte">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_inhalte"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <p class="mini-titel" data-t="unten_l"></p>
+        <div class="wahl bild quer" id="unten-wahl">
+        <button data-wert="qr"><img src="img/optionen/unten_qr.jpg?v=6" alt="" loading="lazy" width="600" height="407"><span data-t="unten_qr"></span><small data-t="unten_qr_info"></small></button>
+        <button data-wert="liste"><img src="img/optionen/unten_liste.jpg?v=6" alt="" loading="lazy" width="600" height="407"><span data-t="unten_liste"></span><small data-t="unten_liste_info"></small></button></div>
+        <div id="unten-bereich">
+            <p class="hilfe" id="unten-hilfe"></p>
+            <p class="hinweis-box knapp" id="qr-hinweis" data-t="qr_hinweis"></p>
+            <div id="dienst-wahl"><p class="mini-titel" id="dienst-titel" data-t="dienst_l"></p><div class="dienste" id="dienste"></div><p class="hilfe" id="dienst-hilfe"></p><p class="hilfe" id="eigene-links"></p></div>
+          </div>
+        <div id="inhalt-bereich">
+          <h3 data-t="inhalt_l"></h3>
+          <ol class="songliste" id="inhaltliste"></ol>
+        </div>
+        <div class="fertig-zeile"><span class="hilfe" id="inhalte-hinweis"></span><button class="knopf haupt mini" id="inhalte-ok" data-t="uebernehmen"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="schritt" data-schritt="2">
+    <h1 data-t="h_texte"></h1><p class="lead" data-t="l_texte"></p>
+    <div class="feldbox" data-feld="anordnung">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="anordnung_l"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt"><div class="wahl bild quer" id="anordnung-wahl">
+        <button data-wert="laecheln"><img src="img/optionen/anordnung_laecheln.jpg" alt="" loading="lazy" width="600" height="407"><span data-t="anordnung_laecheln"></span><small data-t="anordnung_laecheln_info"></small></button>
+        <button data-wert="bogen"><img src="img/optionen/anordnung_bogen.jpg" alt="" loading="lazy" width="600" height="407"><span data-t="anordnung_bogen"></span><small data-t="anordnung_bogen_info"></small></button>
+        <button data-wert="ecken"><img src="img/optionen/anordnung_ecken.jpg" alt="" loading="lazy" width="600" height="407"><span data-t="anordnung_ecken"></span><small data-t="anordnung_ecken_info"></small></button>
+        <button data-wert="gleich"><img src="img/optionen/anordnung_gleich.jpg?v=2" alt="" loading="lazy" width="600" height="407"><span data-t="anordnung_gleich"></span><small data-t="anordnung_gleich_info"></small></button></div></div>
+    </div>
+    <div class="feldbox" data-feld="legende">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_legende"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <p class="hilfe" data-t="legende_wahl_hilfe"></p>
+        <figure class="legende-bsp"><img src="img/intro/legende_bsp.jpg?v=6" data-sprachbild="img/intro/legende_bsp" alt="" width="886" height="262" loading="lazy"><figcaption data-t="legende_bsp"></figcaption></figure>
+        <div class="wahl" id="legende-wahl"><button data-wert="ja" data-t="legende_ja"></button><button data-wert="nein" data-t="legende_nein"></button></div>
+        <p class="hinweis-box knapp" data-t="legende_schritt4b"></p>
+      </div>
+    </div>
+    <div class="feldbox" data-feld="titel">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_titel"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <div class="feld"><label data-t="titel_l"></label><input id="txt-titel" maxlength="40"><small class="rest" data-fuer="txt-titel"></small></div>
+        <div class="feld"><label data-t="untertitel_l"></label><input id="txt-untertitel" maxlength="70"><small class="rest" data-fuer="txt-untertitel"></small></div>
+        <p class="hilfe" data-t="titel_stil_spaeter"></p>
+        <p class="hinweis-klein" id="titel-hinweis"></p>
+        <div class="fertig-zeile"><button class="knopf leise mini" data-ohne="titel" data-t="ohne_titel"></button><button class="knopf haupt mini" data-ok="titel" data-t="uebernehmen"></button></div>
+      </div>
+    </div>
+    <div class="feldbox" data-feld="unterschrift">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_unterschrift"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <p class="hilfe" data-t="unterschrift_hilfe"></p>
+        <div class="feld"><input id="txt-unterschrift" maxlength="30"><small class="rest oben" data-fuer="txt-unterschrift"></small><div class="sig-probe" id="sig-probe"></div></div>
+        <div class="fertig-zeile"><button class="knopf leise mini" data-ohne="unterschrift" data-t="ohne_unterschrift"></button><button class="knopf haupt mini" data-ok="unterschrift" data-t="uebernehmen"></button></div>
+      </div>
+    </div>
+    <div class="feldbox" data-feld="gravur">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_gravur"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <figure class="gravur-bild"><img src="img/gravur_beispiel.jpg?v=6" alt="" width="640" height="276"><figcaption data-t="gravur_bild"></figcaption></figure>
+        <p class="hilfe" data-t="gravur_erklaerung"></p>
+        <p class="hilfe" data-t="gravur_hilfe"></p>
+        <div class="feld"><input id="txt-gravur" maxlength="20"><small class="rest oben" data-fuer="txt-gravur"></small></div>
+        <div class="fertig-zeile"><button class="knopf leise mini" data-ohne="gravur" data-t="ohne_gravur"></button><button class="knopf haupt mini" data-ok="gravur" data-t="uebernehmen"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="schritt" data-schritt="3">
+    <h1 data-t="h_farben"></h1><p class="lead" data-t="l_farben"></p>
+    <div class="feldbox" data-feld="design">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_design"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt"><p class="hilfe" data-t="design_hilfe"></p><div class="designs" id="designs"></div></div>
+    </div>
+    <div class="feldbox" data-feld="mittelfarbe">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_mittelfarbe"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <div class="tabs klein" id="mitte-art"><button data-art="eins" data-t="einfarbig"></button><button data-art="zwei" data-t="zweifarbig"></button></div>
+        <div id="farben-eins"><div class="farben" id="farbe-mitte"></div></div>
+        <div id="farben-zwei"><label data-t="land"></label><div class="farben" id="farbe-land"></div><label data-t="wasser"></label><div class="farben" id="farbe-wasser"></div><p class="hilfe" id="harmonie-hilfe" data-t="harmonie_hilfe" hidden></p></div>
+      </div>
+    </div>
+    <div class="feldbox" data-feld="faerben">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_faerben"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <p class="hilfe" data-t="faerben_hilfe"></p>
+        <div class="opt-bilder"><figure><img src="img/optionen/faerben_0.jpg" alt="" loading="lazy" width="240" height="240"><figcaption>0 %</figcaption></figure><figure><img src="img/optionen/faerben_50.jpg" alt="" loading="lazy" width="240" height="240"><figcaption>50 %</figcaption></figure><figure><img src="img/optionen/faerben_100.jpg" alt="" loading="lazy" width="240" height="240"><figcaption>100 %</figcaption></figure></div>
+        <div class="wahl" id="faerben-wahl"></div>
+        <div class="regler"><input id="faerben" type="range" min="0" max="100" step="5"><output id="faerben-wert"></output></div>
+      </div>
+    </div>
+    <div class="feldbox" data-feld="notenfarben">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_notenfarben"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <p class="hilfe" data-t="notenfarben_hilfe"></p>
+        <div id="notenfarben-liste"></div>
+        <div class="fertig-zeile"><span></span><button class="knopf haupt mini" id="notenfarben-ok" data-t="uebernehmen"></button></div>
+      </div>
+    </div>
+    <div class="feldbox" data-feld="legendestil">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_legendestil"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <div id="leg-editor" class="leg-editor">
+          <p class="leg-abschnitt" data-t="leg_system"></p>
+          <div class="leg-zwei"><label><span data-t="leg_schluessel"></span><div id="leg-schluessel"></div></label><label><span data-t="leg_takt"></span><div id="leg-takt"></div></label></div>
+          <p class="leg-abschnitt" data-t="leg_labels"></p>
+          <p class="hilfe" data-t="leg_labels_hilfe"></p>
+          <div class="leg-labels" id="leg-labels"></div>
+          <p class="leg-abschnitt" data-t="leg_look"></p>
+          <p class="hilfe" data-t="leg_look_hilfe"></p>
+          <div class="leg-look" id="leg-look"></div>
+          <div class="leg-flaeche" id="leg-flaeche"><canvas id="leg-canvas"></canvas></div>
+          <p class="hilfe" data-t="leg_hilfe"></p>
+          <div class="leg-zeile"><span></span><button class="knopf mini leise" id="leg-leeren" data-t="leg_leeren"></button></div>
+        </div>
+        <p class="hinweis-box knapp" data-t="legende_schritt4"></p>
+        <div class="fertig-zeile"><span></span><button class="knopf haupt mini" id="legende-ok" data-t="uebernehmen"></button></div>
+      </div>
+    </div>
+    <div class="feldbox" data-feld="hintergrund">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_hintergrund"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt"><div class="farben" id="farbe-hg"></div></div>
+    </div>
+    <div class="feldbox" data-feld="titelstil">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_titelstil"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <p class="hilfe" data-t="titelstil_hilfe"></p>
+        <div class="reiter" role="tablist" id="titel-reiter"><button role="tab" data-reiter="titel" aria-selected="true" data-t="reiter_titel"></button><button role="tab" data-reiter="unter" aria-selected="false" data-t="reiter_unter"></button></div>
+        <div class="reiter-seite" data-seite="titel">
+          <p class="mini-titel" data-t="f_schrift"></p>
+          <div class="schriften titel-liste" id="schriften"></div>
+          <div class="stil">
+            <label data-t="stil_groesse"></label><div class="regler"><input id="stil-groesse" type="range" min="60" max="130" step="5"><output id="stil-groesse-wert"></output></div>
+            <label data-t="stil_sperrung"></label><div class="regler"><input id="stil-sperrung" type="range" min="0" max="100" step="1"><output id="stil-sperrung-wert"></output></div>
+            <label data-t="stil_schriftbild"></label><div class="werkzeug"><div class="wahl klein ikonen" id="stil-dicke"><button data-wert="0" data-t-tip="dicke_0"><span class="ik-a" style="font-weight:400">A</span></button><button data-wert="1" data-t-tip="dicke_1"><span class="ik-a" style="font-weight:700">A</span></button><button data-wert="2" data-t-tip="dicke_2"><span class="ik-a" style="font-weight:900">A</span></button></div><div class="wahl klein ikonen" id="stil-kursiv"><button data-wert="0" data-t-tip="gerade"><span class="ik-a">A</span></button><button data-wert="1" data-t-tip="kursiv"><span class="ik-a" style="font-style:italic">A</span></button></div><div class="wahl klein ikonen" id="stil-ausr"><button data-wert="links" data-t-tip="ausr_links"><svg viewBox="0 0 20 16" width="20" height="16"><rect x="1" y="1" width="18" height="2" rx="1"/><rect x="1" y="7" width="12" height="2" rx="1"/><rect x="1" y="13" width="15" height="2" rx="1"/></svg></button><button data-wert="mitte" data-t-tip="ausr_mitte"><svg viewBox="0 0 20 16" width="20" height="16"><rect x="1" y="1" width="18" height="2" rx="1"/><rect x="4" y="7" width="12" height="2" rx="1"/><rect x="2.5" y="13" width="15" height="2" rx="1"/></svg></button><button data-wert="rechts" data-t-tip="ausr_rechts"><svg viewBox="0 0 20 16" width="20" height="16"><rect x="1" y="1" width="18" height="2" rx="1"/><rect x="7" y="7" width="12" height="2" rx="1"/><rect x="4" y="13" width="15" height="2" rx="1"/></svg></button></div></div>
+            <label data-t="stil_farbe"></label><details class="farbwahl"><summary></summary><div class="farben" id="stil-farbe"></div></details>
+          </div>
+          <p class="mini-titel" data-t="stil_effekt"></p>
+          <div class="kacheln" id="stil-effekt"><button data-wert=""><span class="fx-probe"><span class="fx fx-kein">Aa</span></span><small data-t="effekt_kein"></small></button><button data-wert="kontur"><span class="fx-probe"><span class="fx fx-kontur">Aa</span></span><small data-t="effekt_kontur"></small></button><button data-wert="schatten"><span class="fx-probe"><span class="fx fx-schatten">Aa</span></span><small data-t="effekt_schatten"></small></button><button data-wert="echo"><span class="fx-probe"><span class="fx fx-echo">Aa</span></span><small data-t="effekt_echo"></small></button></div>
+          <div class="stil" id="stil-effektfarbe-z"><label id="stil-effektfarbe-l" data-t="stil_effektfarbe"></label><details class="farbwahl"><summary></summary><div class="farben" id="stil-effektfarbe"></div></details></div>
+          <p class="mini-titel" data-t="stil_unterlage"></p>
+          <div class="kacheln" id="stil-unterlage"><button data-wert=""><span class="fx-probe"><span class="fx fx-kein">Aa</span></span><small data-t="ul_kein"></small></button><button data-wert="marker"><span class="fx-probe"><span class="fx fx-marker">Aa</span></span><small data-t="ul_marker"></small></button><button data-wert="pinsel"><span class="fx-probe"><span class="fx fx-pinsel">Aa</span></span><small data-t="ul_pinsel"></small></button><button data-wert="streifen"><span class="fx-probe"><span class="fx fx-streifen">Aa</span></span><small data-t="ul_streifen"></small></button><button data-wert="etikett"><span class="fx-probe"><span class="fx fx-etikett">Aa</span></span><small data-t="ul_etikett"></small></button><button data-wert="block"><span class="fx-probe"><span class="fx fx-block">Aa</span></span><small data-t="ul_block"></small></button></div>
+          <div class="stil" id="ul-farben"><label id="ul-farbe1-l"></label><details class="farbwahl"><summary></summary><div class="farben" id="ul-farbe1"></div></details><label id="ul-farbe2-l"></label><details class="farbwahl"><summary></summary><div class="farben" id="ul-farbe2"></div></details><label id="ul-farbe3-l"></label><details class="farbwahl"><summary></summary><div class="farben" id="ul-farbe3"></div></details></div>
+        </div>
+        <div class="reiter-seite" data-seite="unter" hidden>
+          <p class="mini-titel" data-t="f_schrift"></p>
+          <div class="schriften unter-schriften" id="unter-schriften"></div>
+          <div class="stil">
+            <label data-t="stil_groesse"></label><div class="regler"><input id="unter-groesse" type="range" min="60" max="150" step="5"><output id="unter-groesse-wert"></output></div>
+            <label data-t="stil_schriftbild"></label><div class="werkzeug"><div class="wahl klein ikonen" id="unter-dicke"><button data-wert="0" data-t-tip="dicke_0"><span class="ik-a" style="font-weight:400">A</span></button><button data-wert="1" data-t-tip="dicke_1"><span class="ik-a" style="font-weight:700">A</span></button><button data-wert="2" data-t-tip="dicke_2"><span class="ik-a" style="font-weight:900">A</span></button></div></div>
+            <label data-t="stil_farbe"></label><details class="farbwahl"><summary></summary><div class="farben" id="unter-farbe"></div></details>
+          </div>
+        </div>
+        <div class="fertig-zeile"><button class="knopf haupt mini" data-ok="titelstil" data-t="uebernehmen"></button></div>
+      </div>
+    </div>
+    <div class="feldbox" data-feld="sigstil">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_sigstil"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <p class="hilfe" data-t="sigstil_hilfe"></p>
+        <p class="mini-titel" data-t="sig_schrift_l"></p><div class="schriften sig" id="sig-schriften"></div>
+        <div class="stil">
+          <label data-t="stil_groesse"></label><div class="regler"><input id="sig-groesse" type="range" min="20" max="400" step="5"><output id="sig-groesse-wert"></output></div>
+          <label data-t="sig_winkel"></label><div class="dreh-zeile"><div class="drehrad" id="sig-drehrad" role="slider" tabindex="0" aria-valuemin="-180" aria-valuemax="180"><svg viewBox="-50 -50 100 100"><circle r="46" class="rad"/><line x1="-46" y1="0" x2="46" y2="0" class="ebene"/><g id="sig-zeiger"><line x1="-40" y1="0" x2="34" y2="0" class="zeiger"/><circle cx="36" cy="0" r="11" class="griff"/></g><circle r="3.5" class="mitte"/></svg></div><output id="sig-winkel-wert"></output><input id="sig-winkel" type="range" min="-180" max="180" step="1" hidden></div>
+          <label data-t="stil_farbe"></label><div><div class="farben" id="sig-farbe"></div><label class="eigen-farbe bubble"><input type="color" id="sig-farbe-frei" value="#888888" aria-label="Eigene Farbe"></label></div>
+          <label data-t="sig_lage"></label><div class="sig-lage"><span data-t="sig_ziehen"></span><button class="knopf leise mini" id="sig-zurueck" data-t="sig_zurueck"></button></div>
+        </div>
+        <div class="fertig-zeile"><button class="knopf haupt mini" data-ok="sigstil" data-t="uebernehmen"></button></div>
+      </div>
+    </div>
+    <div class="feldbox" data-feld="oberflaeche">
+      <button class="feld-kopf"><i class="ind"></i><b data-t="f_oberflaeche"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
+      <div class="feld-inhalt">
+        <div class="wahl bild" id="oberflaeche-wahl"><button data-wert="rillen"><img src="img/optionen/oberflaeche_rillen.jpg?v=4" alt="" loading="lazy" width="960" height="540"><span data-t="oberflaeche_rillen"></span><small data-t="oberflaeche_rillen_info"></small></button><button data-wert="glanz"><img src="img/optionen/oberflaeche_glanz.jpg?v=4" alt="" loading="lazy" width="960" height="540"><span data-t="oberflaeche_glanz"></span><small data-t="oberflaeche_glanz_info"></small></button><button data-wert="matt"><img src="img/optionen/oberflaeche_matt.jpg?v=4" alt="" loading="lazy" width="960" height="540"><span data-t="oberflaeche_matt"></span><small data-t="oberflaeche_matt_info"></small></button></div></div>
+    </div>
+  </section>
+
+  <section class="schritt" data-schritt="4">
+    <h1 data-t="h_pruefen"></h1><p class="lead" data-t="l_pruefen"></p>
+    <ul class="pruefliste" id="pruefliste"></ul>
+  </section>
+
+
+  <footer class="nav"><button class="knopf leise" id="zurueck" data-t="zurueck"></button><span class="nav-hinweis" id="nav-hinweis"></span><span class="weiter-huelle" id="weiter-huelle"><button class="knopf haupt" id="weiter"></button><span class="weiter-tip" id="weiter-tip" role="tooltip"></span></span></footer>
+</section>
+
+<aside class="vorschau" id="vorschau">
+  <div class="vorschau-leiste">
+    <div class="segment klein" id="ansicht"><button data-ansicht="plakat" data-t="v_plakat"></button><button data-ansicht="platte" data-t="v_platte"></button></div>
+    <button class="knopf mini karte-bewegen" id="karte-bewegen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="karte-bewegen-text"></span></button>
+    <button class="knopf mini karte-bewegen" id="ganz-raus" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.5h6M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-t="ganz_raus"></span></button>
+    <span class="info-bubble vorschau-info" tabindex="0" role="button" aria-describedby="vb-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-t="vb_titel"></span><span class="ib-tip" id="vb-tip" role="tooltip"><span class="vb-absatz" data-t="vb_text"></span><ul><li data-t="vb_1"></li><li data-t="vb_2"></li><li data-t="vb_3"></li></ul><span class="vb-absatz" data-t="vb_schluss"></span></span></span>
+    <span class="status" id="status"></span>
+  </div>
+  <div class="noten-ring" id="noten-ring" hidden></div>
+  <div class="buehne" id="buehne"><canvas id="plakat"></canvas><div class="pick-hinweis" id="pick-hinweis"></div></div>
+  <p class="hilfe mitte" id="vorschau-hinweis"></p>
+  <p class="recht-links"><a href="https://elsewhere-maps.com/imprint.html" target="_blank" rel="noopener" data-t="impressum"></a><a href="https://elsewhere-maps.com/privacy.html#vinyl" target="_blank" rel="noopener" data-t="datenschutz"></a><button type="button" class="hw-oeffnen" data-t="hw_link"></button></p>
+</aside>
+</main>
+
+<div class="modal" id="intro" hidden>
+  <div class="modal-karte gross">
+    <button class="modal-zu" id="intro-zu" aria-label="close">✕</button>
+    <div class="intro-seite" data-seite="-1">
+      <div class="willkommen">
+        <div class="wk-stapel wk-anim" id="wk-stapel"><img class="wk-plakat hinten-l" src="img/beispiele/04.jpg?v=6" alt="" width="660" height="880"><img class="wk-plakat hinten-r" src="img/beispiele/05.jpg?v=6" alt="" width="660" height="880"><img class="wk-plakat vorn" src="img/beispiele/07.jpg?v=6" alt="" width="660" height="880"><div class="wk-szene wk-nah" aria-hidden="true"><div class="nah-ebene"><div class="nah-kipp"><div class="nah-dreh"><img class="nah-ganz" data-src="img/willkommen/platte_ganz.jpg?v=2" alt=""><img class="nah-platte" data-src="img/willkommen/platte.jpg?v=3" alt=""></div></div></div><div class="nah-ebene unscharf"><div class="nah-kipp"><div class="nah-dreh"><img class="nah-ganz" data-src="img/willkommen/platte_ganz.jpg?v=2" alt=""><img class="nah-platte" data-src="img/willkommen/platte.jpg?v=3" alt=""></div></div></div><div class="nah-ebene unscharf2"><div class="nah-kipp"><div class="nah-dreh"><img class="nah-ganz" data-src="img/willkommen/platte_ganz.jpg?v=2" alt=""><img class="nah-platte" data-src="img/willkommen/platte.jpg?v=3" alt=""></div></div></div></div><div class="wk-szene wk-wand" aria-hidden="true"><img data-src="img/willkommen/wand.jpg?v=2" alt=""></div></div>
+        <div class="wk-text">
+          <h2 data-t="wk_h"></h2>
+          <div class="wk-ich"><img src="img/ich.jpg" alt="" width="64" height="64"><p data-t="wk_ich" data-fett="Vinyl Music Map"></p></div>
+          <div class="wk-musik"><button class="knopf leise wk-musik-knopf" id="wk-musik"><svg class="platte" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1d1b19"/><circle cx="12" cy="12" r="8.6" fill="none" stroke="#3a3632" stroke-width=".6"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#3a3632" stroke-width=".6"/><path d="M4.2 7.5A9 9 0 0 1 9 3.5" fill="none" stroke="#8a847c" stroke-width="1" stroke-linecap="round"/><circle cx="12" cy="12" r="4.2" fill="var(--akzent)"/><path d="M12 7.8A4.2 4.2 0 0 1 16.2 12H12z" fill="#fff" opacity=".35"/><circle cx="12" cy="12" r=".9" fill="#1d1b19"/><g class="platte-note"><path d="M12.4 15.4V4.3c2 .7 4.2 2.2 4.6 4.9" fill="none" stroke="#1d1b19" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9.6" cy="15.9" rx="3.2" ry="2.3" transform="rotate(-22 9.6 15.9)" fill="#1d1b19" stroke="#1d1b19" stroke-width="1.1"/><path d="M12.4 15.4V4.3c2 .7 4.2 2.2 4.6 4.9" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9.6" cy="15.9" rx="3.2" ry="2.3" transform="rotate(-22 9.6 15.9)" fill="#fff"/></g></svg><span id="wk-musik-text"></span></button></div>
+        </div>
+      </div>
+    </div>
+    <div class="intro-seite" data-seite="0">
+      <h2 data-t="i1_h"></h2>
+      <p data-t="i1_p"></p>
+      <div class="sk" id="schritt-karussell">
+        <nav class="schritte sk-nav">
+          <button data-sk="0"><span>1</span><em data-t="s_karte"></em></button><button data-sk="1"><span>2</span><em data-t="s_songs"></em></button>
+          <button data-sk="2"><span>3</span><em data-t="s_texte"></em></button><button data-sk="3"><span>4</span><em data-t="s_farben"></em></button>
+          <button data-sk="4"><span>5</span><em data-t="s_pruefen"></em></button>
+        </nav>
+        <div class="sk-buehne">
+          <button class="sk-pfeil" data-sk-schritt="-1" aria-label="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="sk-fenster"><div class="sk-band">
+            <div class="sk-folie"><div class="sk-kopf"><i>1</i><div><b data-t="s_karte"></b><p data-t="sk_1"></p></div></div>
+              <div class="sk-bilder paare"><figure class="paar"><img src="img/intro/k_mitte.jpg" alt="" loading="lazy"><b class="marke-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="currentColor"/><circle cx="12" cy="10" r="2.4" fill="#fff"/></svg><span data-t="skb_eu"></span></b><b class="marke-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="currentColor"/><circle cx="12" cy="10" r="2.4" fill="#fff"/></svg><span data-t="skb_ny"></span></b><figcaption data-t="skb_mitte"></figcaption></figure><figure class="paar"><img src="img/intro/k_zoom.jpg" alt="" loading="lazy"><b class="marke-l"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>1×</span></b><b class="marke-r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>6×</span></b><figcaption data-t="skb_zoom"></figcaption></figure></div></div>
+            <div class="sk-folie"><div class="sk-kopf"><i>2</i><div><b data-t="s_songs"></b><p data-t="sk_2"></p></div></div>
+              <div class="sk-bilder"><figure><img src="img/intro/o_nah.jpg?v=6" alt="" loading="lazy"><figcaption data-t="skb_orte"></figcaption></figure><figure><img src="img/intro/o_routen.jpg?v=6" alt="" loading="lazy"><figcaption data-t="skb_routen"></figcaption></figure></div></div>
+            <div class="sk-folie"><div class="sk-kopf"><i>3</i><div><b data-t="s_texte"></b><p data-t="sk_4"></p></div></div>
+              <div class="sk-bilder text-folie"><figure><img src="img/intro/t_01.jpg?v=6" alt="" loading="lazy"><figcaption data-t="skb_t1"></figcaption></figure><figure><img src="img/gravur_beispiel.jpg?v=6" alt="" loading="lazy"><figcaption data-t="skb_gravur"></figcaption></figure><figure class="breit"><img src="img/intro/o_unten.jpg?v=6" alt="" loading="lazy"><figcaption data-t="skb_unten"></figcaption></figure></div></div>
+            <div class="sk-folie"><div class="sk-kopf"><i>4</i><div><b data-t="s_farben"></b><p data-t="sk_3"></p></div></div>
+              <div class="sk-bilder zwei"><figure><img src="img/optionen/faerben_split.jpg" alt="" loading="lazy"><figcaption data-t="skb_fsplit"></figcaption></figure><figure><img src="img/optionen/mitte_split.jpg" alt="" loading="lazy"><figcaption data-t="skb_msplit"></figcaption></figure></div><div class="sk-bilder plakat-zeile"><figure><img src="img/optionen/plakat_hg_split.jpg" alt="" loading="lazy" width="600" height="800"><figcaption data-t="skb_hsplit"></figcaption></figure></div></div>
+            <div class="sk-folie"><div class="sk-kopf"><i>5</i><div><b data-t="s_pruefen"></b><p data-t="sk_5"></p></div></div>
+              <div class="sk-bilder"><figure><img src="img/intro/p_liste.jpg?v=6" alt="" loading="lazy"><figcaption data-t="skb_pruef"></figcaption></figure><figure><img src="img/intro/p_code.jpg?v=6" alt="" loading="lazy"><figcaption data-t="skb_code"></figcaption></figure></div></div>
+          </div></div>
+          <button class="sk-pfeil" data-sk-schritt="1" aria-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="vorschau-box">
+        <svg class="vb-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <div><b data-t="vb_titel"></b><p data-t="vb_text"></p>
+          <ul><li data-t="vb_1"></li><li data-t="vb_2"></li><li data-t="vb_3"></li></ul>
+          <p data-t="vb_schluss"></p></div>
+      </div>
+    </div>
+    <div class="intro-seite" data-seite="1">
+      <h2 data-t="i2_h"></h2>
+      <div class="tabs bestell-tabs" id="bestell-tabs"><button data-weg="a" class="aktiv" data-t="i2_tab_a"></button><button data-weg="b" data-t="i2_tab_b"></button></div>
+      <div class="weg-inhalt" data-weg="a">
+        <ol class="ablauf"><li data-t="i2_a1"></li><li data-t="i2_a2"></li><li><span data-t="i2_a3"></span> <span class="info-bubble" tabindex="0" role="button" aria-describedby="etsy-tip"><span class="ib-zeichen">i</span><span data-t="warum_etsy"></span><span class="ib-tip" id="etsy-tip" role="tooltip" data-t="i2_etsy"></span></span></li><li data-t="i2_a4"></li></ol>
+        <div class="weg-bilder">
+          <figure><img src="img/intro/p_code.jpg?v=6" alt="" loading="lazy"><figcaption data-t="i2_bild_code"></figcaption></figure>
+          <figure><img src="img/intro/etsy_personalisierung.jpg" alt="" loading="lazy"><figcaption data-t="i2_bild_etsy"></figcaption></figure>
+        </div>
+      </div>
+      <div class="weg-inhalt" data-weg="b" hidden>
+        <ol class="ablauf"><li data-t="i2_b1"></li><li data-t="i2_b2"></li><li data-t="i2_b3"></li></ol>
+        <div class="weg-bilder"><figure><img src="img/intro/p_nr.jpg?v=6" alt="" loading="lazy"><figcaption data-t="i2_bild_nr"></figcaption></figure></div>
+      </div>
+      <p class="hinweis-box"><span data-t="i2_nur_wuensche"></span></p>
+    </div>
+    <div class="intro-seite" data-seite="2">
+      <h2 data-t="i3_h"></h2>
+      <p data-t="i3_p"></p>
+      <div class="banner" id="karussell"><div class="banner-band"></div></div>
+      <p class="hilfe kontakt"><span class="info-bubble ich" tabindex="0" role="button" aria-describedby="ich-tip"><img src="img/ich.jpg" alt="" width="40" height="40"><span class="ib-tip" id="ich-tip" role="tooltip" data-t="ich_tip"></span></span><span><span data-t="i3_kontakt"></span> <a href="mailto:kontakt@elsewhere-maps.com">kontakt@elsewhere-maps.com</a><span data-t="i3_kontakt_ende"></span></span></p>
+    </div>
+    <div class="modal-fuss">
+      <div class="fuss-links"><button class="knopf leise" id="intro-zurueck" data-t="zurueck"></button><button class="text-link" id="intro-ueberspringen" data-t="intro_skip"></button></div>
+      <div class="fortschritt" id="intro-fortschritt" aria-hidden="true"><i></i></div>
+      <button class="knopf haupt" id="intro-weiter"></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="ortwahl" hidden>
+  <div class="modal-karte breit">
+    <button class="modal-zu" id="ortwahl-zu" aria-label="close">✕</button>
+    <h2 id="ortwahl-titel"></h2><p class="hilfe" data-t="ortwahl_hilfe"></p>
+    <div class="kartenwahl gross">
+      <div class="kw-karte" id="ortwahl-karte"></div>
+      <svg class="kw-note" viewBox="0 0 40 60" aria-hidden="true"><defs><g id="kw-note-form"><rect x="20" y="8" width="2.6" height="38"/><path d="M22.6 8c2 5 10 7.5 10 16.5 0 3-1 5.5-2.5 7.5 1-2 1.3-4 1.1-5.6-.8-5-5.5-7-8.6-9z"/><ellipse cx="14" cy="46" rx="8" ry="5.6" transform="rotate(-22 14 46)"/></g></defs><use href="#kw-note-form" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><use href="#kw-note-form" fill="var(--akzent)"/></svg>
+      <div class="kw-suche suchfeld"><input id="ortwahl-suche" type="search" autocomplete="off" data-ph="ort_ph"><ul class="treffer" id="ortwahl-treffer"></ul></div>
+    </div>
+    <p class="warnung" id="ortwahl-warnung" hidden></p>
+    <div id="ortwahl-gleich" hidden><p class="hilfe" data-t="ort_gleich_hilfe"></p><div class="chips" id="ortwahl-gleich-liste"></div></div>
+    <div class="modal-fuss"><span class="hilfe" id="ortwahl-name"></span><button class="knopf haupt" id="ortwahl-ok" data-t="ort_ok"></button></div>
+  </div>
+</div>
+
+<div class="modal" id="gs-info" hidden>
+  <div class="modal-karte gs-karte">
+    <button class="modal-zu" id="gs-info-zu" aria-label="close">✕</button>
+    <h2 data-t="gs_titel"></h2>
+    <div class="gs-bsp">
+      <figure><img src="img/intro/gruppe_bsp.jpg?v=6" alt="" width="400" height="500" loading="lazy"><div class="gs-legende"><span data-t="gs_legende"></span><img src="img/intro/gruppe_legende.jpg?v=6" data-sprachbild="img/intro/gruppe_legende" alt="" loading="lazy"></div><figcaption><b data-t="zu_gruppe"></b><span data-t="gs_gruppe"></span></figcaption></figure>
+      <figure><img src="img/intro/sequenz_bsp.jpg?v=6" alt="" width="400" height="501" loading="lazy"><div class="gs-legende"><span data-t="gs_legende"></span><img src="img/intro/sequenz_legende.jpg?v=6" data-sprachbild="img/intro/sequenz_legende" alt="" loading="lazy"></div><figcaption><b data-t="zu_seq"></b><span data-t="gs_seq"></span></figcaption></figure>
+    </div>
+    <p class="hilfe" data-t="gs_beides"></p>
+    <div class="modal-fuss"><span></span><button class="knopf haupt" id="gs-info-ok" data-t="gs_ok"></button></div>
+  </div>
+</div>
+<div class="modal" id="hinweise" hidden>
+  <div class="modal-karte hinweise-karte">
+    <button class="modal-zu" id="hinweise-zu" aria-label="close">✕</button>
+    <h2 data-t="hw_titel"></h2>
+    <h3 data-t="hw_1t"></h3><p data-t="hw_1"></p>
+    <h3 data-t="hw_2t"></h3><p data-t="hw_2"></p>
+    <h3 data-t="hw_3t"></h3><p data-t="hw_3"></p>
+    <h3 data-t="hw_4t"></h3><p data-t="hw_4"></p>
+    <h3 data-t="hw_5t"></h3><p data-t="hw_5"></p>
+    <h3 data-t="hw_6t"></h3><p data-t="hw_6"></p>
+    <h3 data-t="hw_7t"></h3><p data-t="hw_7"></p>
+    <h3 data-t="hw_8t"></h3><p><span data-t="hw_8"></span> <a href="https://elsewhere-maps.com/privacy.html#vinyl" target="_blank" rel="noopener" data-t="datenschutz_lang"></a>.</p>
+    <div class="modal-fuss"><span></span><button class="knopf haupt" id="hinweise-ok" data-t="hw_ok"></button></div>
+  </div>
+</div>
+<div class="modal abschluss-modal" id="abschluss-modal" hidden>
+  <div class="modal-karte breit abschluss-karte">
+    <button class="modal-zu" id="abschluss-zu" aria-label="close">✕</button>
+  <section class="schritt" data-schritt="5">
+    <div id="abschluss-form">
+    <div class="abs-seite" data-seite="1">
+      <h1 data-t="h_abschluss"></h1><p class="lead" data-t="l_abschluss"></p>
+      <div class="etsy-frage">
+        <h3 class="etsy-frage-titel" data-t="etsy_schon_l"></h3><p class="etsy-frage-hilfe" data-t="etsy_schon_hilfe"></p>
+        <div class="wahl" id="etsy-schon"><button data-wert="nein" data-t="etsy_schon_nein"></button><button data-wert="ja" data-t="etsy_schon_ja"></button></div>
+      </div>
+    </div>
+    <div class="abs-seite" data-seite="2" hidden>
+      <button class="abs-zurueck" id="abs-zurueck">← <span data-t="abs_zurueck"></span></button>
+      <div class="abs-form" id="abschluss-rest">
+        <div class="groessen-box" id="groessen-box" hidden>
+          <h3 class="preis-titel" data-t="preis_titel"></h3>
+          <p class="preis-info" data-t="preis_info"></p>
+          <img id="groessen-bild" src="img/groessen_de.jpg?v=7" alt="" width="1500" height="1240" loading="lazy" draggable="false">
+        </div>
+        <div id="etsy-nr-bereich" hidden><label class="klein"><span data-t="etsy_nr_l"></span> <input id="etsy-nr" inputmode="numeric" maxlength="14" autocomplete="off" data-ph="etsy_nr_ph"></label><p class="hilfe" data-t="etsy_nr_hilfe"></p></div>
+        <p class="hinweis-box knapp"><span data-t="nur_wuensche"></span> <span class="info-bubble" tabindex="0" role="button" aria-describedby="etsy-tip2"><span class="ib-zeichen">i</span><span data-t="warum_etsy"></span><span class="ib-tip" id="etsy-tip2" role="tooltip" data-t="i2_etsy"></span></span></p>
+        <label class="schalter"><input type="checkbox" id="zustimmung"><span><span data-t="zustimmung"></span> <button type="button" class="hw-oeffnen text-link" data-t="hw_link"></button><span class="zust-ende" data-t="zustimmung_ende"></span></span></label>
+        <span class="dazu-huelle" id="absenden-huelle"><button class="knopf haupt" id="absenden" data-t="absenden"></button></span>
+        <p class="meldung" id="meldung"></p>
+      </div>
+      <div class="abs-ergebnis" id="abs-ergebnis">
+        <div class="pa" id="platte-anim" aria-hidden="true"><svg viewBox="0 0 240 240"><defs><filter id="pa-goo" filterUnits="userSpaceOnUse" x="-20" y="-20" width="280" height="280"><feGaussianBlur stdDeviation="7"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter><mask id="pa-mb" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><g filter="url(#pa-goo)"><circle class="pa-blob tf" cx="120" cy="120" r="40" fill="#fff" style="--i:0"/><circle class="pa-blob tf" cx="78" cy="92" r="34" fill="#fff" style="--i:1"/><circle class="pa-blob tf" cx="160" cy="86" r="32" fill="#fff" style="--i:2"/><circle class="pa-blob tf" cx="150" cy="156" r="36" fill="#fff" style="--i:3"/><circle class="pa-blob tf" cx="86" cy="152" r="34" fill="#fff" style="--i:4"/><circle class="pa-blob tf" cx="120" cy="56" r="28" fill="#fff" style="--i:5"/><circle class="pa-blob tf" cx="186" cy="124" r="28" fill="#fff" style="--i:6"/><circle class="pa-blob tf" cx="54" cy="122" r="28" fill="#fff" style="--i:7"/><circle class="pa-blob tf" cx="120" cy="188" r="28" fill="#fff" style="--i:8"/><circle class="pa-blob tf" cx="62" cy="62" r="26" fill="#fff" style="--i:9"/><circle class="pa-blob tf" cx="180" cy="60" r="26" fill="#fff" style="--i:10"/><circle class="pa-blob tf" cx="182" cy="182" r="26" fill="#fff" style="--i:11"/><circle class="pa-blob tf" cx="58" cy="182" r="26" fill="#fff" style="--i:12"/><circle class="pa-blob pa-voll tf" cx="120" cy="120" r="104" fill="#fff"/></g></mask><mask id="pa-mg" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/><g filter="url(#pa-goo)"><circle class="pa-blob tf" cx="120" cy="120" r="40" fill="#000" style="--i:0"/><circle class="pa-blob tf" cx="78" cy="92" r="34" fill="#000" style="--i:1"/><circle class="pa-blob tf" cx="160" cy="86" r="32" fill="#000" style="--i:2"/><circle class="pa-blob tf" cx="150" cy="156" r="36" fill="#000" style="--i:3"/><circle class="pa-blob tf" cx="86" cy="152" r="34" fill="#000" style="--i:4"/><circle class="pa-blob tf" cx="120" cy="56" r="28" fill="#000" style="--i:5"/><circle class="pa-blob tf" cx="186" cy="124" r="28" fill="#000" style="--i:6"/><circle class="pa-blob tf" cx="54" cy="122" r="28" fill="#000" style="--i:7"/><circle class="pa-blob tf" cx="120" cy="188" r="28" fill="#000" style="--i:8"/><circle class="pa-blob tf" cx="62" cy="62" r="26" fill="#000" style="--i:9"/><circle class="pa-blob tf" cx="180" cy="60" r="26" fill="#000" style="--i:10"/><circle class="pa-blob tf" cx="182" cy="182" r="26" fill="#000" style="--i:11"/><circle class="pa-blob tf" cx="58" cy="182" r="26" fill="#000" style="--i:12"/><circle class="pa-blob pa-voll tf" cx="120" cy="120" r="104" fill="#000"/></g></mask><clipPath id="pa-kr"><circle cx="120" cy="120" r="90"/></clipPath><radialGradient id="pa-gl" cx="34%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g class="pa-platte tf"><g class="pa-dreh tf"><circle cx="120" cy="120" r="90" fill="#191919"/><g class="pa-rillen"><circle cx="120" cy="120" r="33.0"/><circle cx="120" cy="120" r="35.6"/><circle cx="120" cy="120" r="38.2"/><circle cx="120" cy="120" r="40.8"/><circle cx="120" cy="120" r="43.4"/><circle cx="120" cy="120" r="46.0"/><circle cx="120" cy="120" r="48.6"/><circle cx="120" cy="120" r="51.2"/><circle cx="120" cy="120" r="53.8"/><circle cx="120" cy="120" r="56.4"/><circle cx="120" cy="120" r="59.0"/><circle cx="120" cy="120" r="61.6"/><circle cx="120" cy="120" r="64.2"/><circle cx="120" cy="120" r="66.8"/><circle cx="120" cy="120" r="69.4"/><circle cx="120" cy="120" r="72.0"/><circle cx="120" cy="120" r="74.6"/><circle cx="120" cy="120" r="77.2"/><circle cx="120" cy="120" r="79.8"/><circle cx="120" cy="120" r="82.4"/><circle cx="120" cy="120" r="85.0"/><circle cx="120" cy="120" r="87.6"/></g><circle cx="120" cy="120" r="30" fill="#d2553f"/><circle cx="120" cy="120" r="25" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".8"/><path d="M104 112 h32" stroke="#f6f2ea" stroke-width="2.4" stroke-linecap="round"/><path d="M108 118 h24 M112 130 h16" stroke="rgba(246,242,234,.6)" stroke-width="1.4" stroke-linecap="round"/><text x="120" y="141" text-anchor="middle" font-size="6" font-family="Georgia" fill="#f6f2ea">33⅓</text></g><circle cx="120" cy="120" r="90" fill="url(#pa-gl)"/></g><g class="pa-erde tf"><g class="pa-dreh tf" clip-path="url(#pa-kr)"><image href="img/erde_pol.png" x="30" y="30" width="180" height="180" mask="url(#pa-mg)"/><g mask="url(#pa-mb)"><circle cx="120" cy="120" r="90" fill="#191919"/><g class="pa-rillen"><circle cx="120" cy="120" r="33.0"/><circle cx="120" cy="120" r="35.6"/><circle cx="120" cy="120" r="38.2"/><circle cx="120" cy="120" r="40.8"/><circle cx="120" cy="120" r="43.4"/><circle cx="120" cy="120" r="46.0"/><circle cx="120" cy="120" r="48.6"/><circle cx="120" cy="120" r="51.2"/><circle cx="120" cy="120" r="53.8"/><circle cx="120" cy="120" r="56.4"/><circle cx="120" cy="120" r="59.0"/><circle cx="120" cy="120" r="61.6"/><circle cx="120" cy="120" r="64.2"/><circle cx="120" cy="120" r="66.8"/><circle cx="120" cy="120" r="69.4"/><circle cx="120" cy="120" r="72.0"/><circle cx="120" cy="120" r="74.6"/><circle cx="120" cy="120" r="77.2"/><circle cx="120" cy="120" r="79.8"/><circle cx="120" cy="120" r="82.4"/><circle cx="120" cy="120" r="85.0"/><circle cx="120" cy="120" r="87.6"/></g><image href="img/erde_platte.png" x="30" y="30" width="180" height="180"/></g><circle cx="120" cy="120" r="2.6" fill="#f6f2ea"/></g></g><circle class="pa-glanz" cx="120" cy="120" r="90" fill="url(#pa-gl)"/><text class="pa-note tf" x="40" y="80" fill="#d2553f" style="--i:0;--nx:-10px;--nr:-16deg">♪</text><text class="pa-note tf" x="112" y="30" fill="#3f7fbf" style="--i:1;--nx:6px;--nr:10deg">♫</text><text class="pa-note tf" x="196" y="74" fill="#e0a526" style="--i:2;--nx:12px;--nr:14deg">♪</text><text class="pa-note tf" x="22" y="140" fill="#6aa84f" style="--i:3;--nx:-14px;--nr:-10deg">♫</text><text class="pa-note tf" x="214" y="150" fill="#8a5cb8" style="--i:4;--nx:10px;--nr:16deg">♪</text><text class="pa-note tf" x="70" y="20" fill="#e07a5f" style="--i:5;--nx:-6px;--nr:-8deg">♩</text><text class="pa-note tf" x="170" y="26" fill="#2f9e8f" style="--i:6;--nx:8px;--nr:12deg">♬</text><text class="pa-note tf" x="50" y="200" fill="#c2477a" style="--i:7;--nx:-12px;--nr:-14deg">♪</text><text class="pa-note tf" x="196" y="206" fill="#4a6fd1" style="--i:8;--nx:12px;--nr:10deg">♫</text></svg></div>
+        <div class="erfolg erfolg-rechts" id="erfolg-rechts"><div class="erfolg-ich"><img src="img/ich.jpg" alt="" width="56" height="56">
+            <div class="erfolg-text"><h2 data-t="erfolg_h"></h2><p id="erfolg-bestellt" data-t="erfolg_bestellt" hidden></p><p id="erfolg-offen" data-t="erfolg_offen" hidden></p><p class="erfolg-gruss" data-t="erfolg_gruss"></p></div>
+          </div></div>
+      </div>
+      <div class="erfolg" id="erfolg" hidden>
+        <div class="code-box" id="code-box" hidden>
+            <p data-t="code_text"></p>
+            <div class="code-zeile"><code id="code"></code><button class="knopf mini" id="code-kopieren" data-t="kopieren"></button></div>
+            <ol class="etsy-schritte"><li data-t="etsy_1"></li><li data-t="etsy_1b"></li><li data-t="etsy_2"></li><li data-t="etsy_3"></li></ol>
+            <a class="knopf etsy" id="zu-etsy" target="_blank" rel="noopener"><span data-t="zu_etsy"></span> ↗</a>
+          </div>
+        <div class="shop-box hinweis-box"><p data-t="shop_text"></p><a class="knopf leise shop-knopf" id="zum-shop" target="_blank" rel="noopener"><span data-t="zum_shop"></span> ↗</a></div>
+      </div>
+    </div>
+    </div>
+    <div class="scroll-hinweis" id="scroll-hinweis" hidden aria-hidden="true"><span></span></div>
+  </section>
+  </div>
+</div>
+<div class="modal" id="kartenmodus-hinweis" hidden>
+  <div class="modal-karte klein-modal">
+    <button class="modal-zu" id="kmh-zu" aria-label="close">✕</button>
+    <h2 data-t="kmh_titel"></h2><p data-t="kmh_text"></p>
+    <div class="modal-fuss"><button class="knopf leise" id="kmh-weiter" data-t="kmh_weiter"></button><button class="knopf haupt karte-bewegen" id="kmh-fertig"></button></div>
+  </div>
+</div>
+<div class="modal" id="kartenwarnung" hidden>
+  <div class="modal-karte klein-modal">
+    <button class="modal-zu" id="kartenwarnung-zu" aria-label="close">✕</button>
+    <h2 data-t="kw_titel"></h2><p data-t="kw_text"></p>
+    <div class="modal-fuss"><button class="knopf leise" id="kartenwarnung-nein" data-t="kw_nein"></button><button class="knopf haupt" id="kartenwarnung-ja" data-t="kw_ja"></button></div>
+  </div>
+</div>
+<div class="modal" id="farbwarnung" hidden>
+  <div class="modal-karte">
+    <button class="modal-zu" id="farbwarnung-zu" aria-label="close">✕</button>
+    <h2 data-t="warn_titel"></h2><p data-t="warn_text"></p>
+    <ul class="warnliste" id="farbwarnung-liste"></ul>
+    <div class="modal-fuss"><button class="knopf leise" id="farbwarnung-weiter" data-t="warn_ignorieren"></button><button class="knopf haupt" id="farbwarnung-anpassen" data-t="warn_anpassen"></button></div>
+  </div>
+</div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="karte.js?v=20261228o"></script>
+<script src="plakat.js?v=20261228o"></script>
+<script src="suche.js?v=20261228o"></script>
+<script src="app.js?v=20261228o"></script>
+</body>
+</html>

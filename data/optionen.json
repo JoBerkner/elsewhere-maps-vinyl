@@ -1,0 +1,401 @@
+{
+ "stand": "2026-12-26",
+ "hinweis": "Feste Optionen der runden Plattenkarte (skripte/rund_vinyl.py liest Farben und Mischungen hier). Mittelkreis = Etikettfläche; Loch immer Papierweiß #fbfaf6. schatten null = Schatten in abgedunkelter Grundfarbe.",
+ "mittelkreis_farben": [
+  {
+   "id": "braun",
+   "name_de": "Braun",
+   "name_en": "Brown",
+   "land": "#8f6b47",
+   "meer": "#a6865f",
+   "schatten": "#000000",
+   "licht": 0.55,
+   "schatten_staerke": 0.62
+  },
+  {
+   "id": "hellsand",
+   "name_de": "Hellsand",
+   "name_en": "Light sand",
+   "land": "#ede7e0",
+   "meer": "#f4f0eb",
+   "schatten": "#3d362e",
+   "licht": 0.1,
+   "schatten_staerke": 0.66
+  },
+  {
+   "id": "sand",
+   "name_de": "Sand",
+   "name_en": "Sand",
+   "land": "#d8c6a2",
+   "meer": "#e6d9bf",
+   "schatten": "#3a2f22",
+   "licht": 0.18,
+   "schatten_staerke": 0.68
+  },
+  {
+   "id": "terrakotta",
+   "name_de": "Terrakotta",
+   "name_en": "Terracotta",
+   "land": "#b0603d",
+   "meer": "#c57d5b",
+   "schatten": "#1e0f08",
+   "licht": 0.4,
+   "schatten_staerke": 0.62
+  },
+  {
+   "id": "salbei",
+   "name_de": "Salbei",
+   "name_en": "Sage",
+   "land": "#93a088",
+   "meer": "#a3ae98",
+   "schatten": "#1d2219",
+   "licht": 0.35,
+   "schatten_staerke": 0.64
+  },
+  {
+   "id": "petrol",
+   "name_de": "Petrol",
+   "name_en": "Teal",
+   "land": "#3d6b70",
+   "meer": "#55858a",
+   "schatten": "#0a1416",
+   "licht": 0.55,
+   "schatten_staerke": 0.62
+  },
+  {
+   "id": "nachtblau",
+   "name_de": "Nachtblau",
+   "name_en": "Midnight blue",
+   "land": "#2e4363",
+   "meer": "#43597b",
+   "schatten": "#080c14",
+   "licht": 0.7,
+   "schatten_staerke": 0.6
+  },
+  {
+   "id": "hellblau",
+   "name_de": "Hellblau",
+   "name_en": "Light blue",
+   "land": "#a3bfd4",
+   "meer": "#c3d6e4",
+   "schatten": "#16212b",
+   "licht": 0.25,
+   "schatten_staerke": 0.66
+  },
+  {
+   "id": "rosa",
+   "name_de": "Rosa",
+   "name_en": "Pink",
+   "land": "#d6a3a6",
+   "meer": "#e7c2c3",
+   "schatten": "#2b1517",
+   "licht": 0.22,
+   "schatten_staerke": 0.66
+  },
+  {
+   "id": "gruen",
+   "name_de": "Grün",
+   "name_en": "Green",
+   "land": "#3aa64a",
+   "meer": "#62c06f",
+   "schatten": "#0b200e",
+   "licht": 0.35,
+   "schatten_staerke": 0.6
+  },
+  {
+   "id": "bordeaux",
+   "name_de": "Bordeaux",
+   "name_en": "Burgundy",
+   "land": "#6e2b36",
+   "meer": "#86434e",
+   "schatten": "#14070a",
+   "licht": 0.65,
+   "schatten_staerke": 0.6
+  },
+  {
+   "id": "zitronengelb",
+   "name_de": "Zitronengelb",
+   "name_en": "Lemon yellow",
+   "land": "#f3d35b",
+   "meer": "#f6df89",
+   "schatten": "#29240f",
+   "licht": 0.12,
+   "schatten_staerke": 0.62
+  },
+  {
+   "id": "koralle",
+   "name_de": "Koralle",
+   "name_en": "Coral",
+   "land": "#f07c6c",
+   "meer": "#f4a195",
+   "schatten": "#291512",
+   "licht": 0.28,
+   "schatten_staerke": 0.62
+  },
+  {
+   "id": "mint",
+   "name_de": "Mint",
+   "name_en": "Mint",
+   "land": "#9fd9b8",
+   "meer": "#bae4cc",
+   "schatten": "#1b251f",
+   "licht": 0.2,
+   "schatten_staerke": 0.64
+  },
+  {
+   "id": "orange",
+   "name_de": "Orange",
+   "name_en": "Orange",
+   "land": "#f08a24",
+   "meer": "#f4ab61",
+   "schatten": "#291706",
+   "licht": 0.22,
+   "schatten_staerke": 0.6
+  },
+  {
+   "id": "tuerkis",
+   "name_de": "Türkis",
+   "name_en": "Turquoise",
+   "land": "#3fa6a6",
+   "meer": "#75bfbf",
+   "schatten": "#0b1c1c",
+   "licht": 0.4,
+   "schatten_staerke": 0.62
+  },
+  {
+   "id": "azur",
+   "name_de": "Azur",
+   "name_en": "Azure",
+   "land": "#7fb8e6",
+   "meer": "#a3cced",
+   "schatten": "#161f27",
+   "licht": 0.28,
+   "schatten_staerke": 0.64
+  },
+  {
+   "id": "lavendel",
+   "name_de": "Lavendel",
+   "name_en": "Lavender",
+   "land": "#8d6bc0",
+   "meer": "#ad94d2",
+   "schatten": "#181221",
+   "licht": 0.4,
+   "schatten_staerke": 0.62
+  },
+  {
+   "id": "limette",
+   "name_de": "Limette",
+   "name_en": "Lime",
+   "land": "#b6d33c",
+   "meer": "#cadf73",
+   "schatten": "#1f240a",
+   "licht": 0.18,
+   "schatten_staerke": 0.62
+  },
+  {
+   "id": "pink",
+   "name_de": "Pink",
+   "name_en": "Hot pink",
+   "land": "#f4047c",
+   "meer": "#f7559f",
+   "schatten": "#2b0716",
+   "licht": 0.3,
+   "schatten_staerke": 0.62
+  },
+  {
+   "id": "neongruen",
+   "name_de": "Neongrün",
+   "name_en": "Neon green",
+   "land": "#ccf424",
+   "meer": "#dbf766",
+   "schatten": "#222a06",
+   "licht": 0.12,
+   "schatten_staerke": 0.62
+  },
+  {
+   "id": "dunkelblau",
+   "name_de": "Dunkelblau",
+   "name_en": "Dark blue",
+   "land": "#043c94",
+   "meer": "#3a63a8",
+   "schatten": "#020a1a",
+   "licht": 0.7,
+   "schatten_staerke": 0.6
+  },
+  {
+   "id": "neongelb",
+   "name_de": "Neongelb",
+   "name_en": "Neon yellow",
+   "land": "#f8fa58",
+   "meer": "#fafb8f",
+   "schatten": "#2a2a0c",
+   "licht": 0.12,
+   "schatten_staerke": 0.62
+  },
+  {
+   "id": "dunkelgruen",
+   "name_de": "Dunkelgrün",
+   "name_en": "Dark green",
+   "land": "#1d2e28",
+   "meer": "#3a5148",
+   "schatten": "#060a08",
+   "licht": 0.75,
+   "schatten_staerke": 0.6
+  },
+  {
+   "id": "schwarz",
+   "name_de": "Schwarz",
+   "name_en": "Black",
+   "land": null,
+   "meer": null,
+   "schatten": null,
+   "licht": 0,
+   "schatten_staerke": 0,
+   "hinweis": "kein eigener Mittelkreis: die Platte bleibt, wie sie ist"
+  }
+ ],
+ "plattenarten": [
+  {
+   "id": "gepraegt",
+   "name_de": "Eingeprägt",
+   "name_en": "Embossed",
+   "mischung": "gepraegt",
+   "werte": {
+    "rillen_form": "tal",
+    "praege": 300,
+    "fein_ao": 1.0,
+    "glanz": 0.35,
+    "glanz_exp": 10,
+    "periode": 6.0
+   },
+   "beschreibung": "Rillen als ins Relief geschnittene Täler (150 m), Glanz aus der Oberfläche"
+  },
+  {
+   "id": "glanz",
+   "name_de": "Glanz",
+   "name_en": "Gloss",
+   "mischung": "glanz",
+   "werte": {
+    "rillen": 0.6,
+    "platte": "synth"
+   },
+   "beschreibung": "Plattentextur mit weichen Glanzbändern, von den Schatten des Geländes abgeschnitten"
+  }
+ ],
+ "gemeinsam": {
+  "land_hell": 0.03,
+  "kueste": 0.0,
+  "ueberh": 35,
+  "relief": 0.3,
+  "grund": 0.07,
+  "papier": "ffffff",
+  "ritzung": {
+   "max_zeichen": 20,
+   "ort": "meer",
+   "schrift": "schriften/Nunito-Variable.ttf",
+   "gewicht": 620,
+   "hoehe": 0.017,
+   "schmal": 0.8,
+   "laufweite": -0.04
+  },
+  "mitte": {
+   "mulde": 0.1,
+   "wand": 0.008,
+   "mulde_tiefe": 0.05,
+   "loch": 0.0245,
+   "loch_tiefe": 0.03,
+   "schatten_k": 0.25
+  },
+  "glaetten": 0.6,
+  "druck": {
+   "px": 6094,
+   "hinweis": "60 x 80 cm, Platte 51,6 cm bei 300 dpi; Höhen in voller ETOPO-Auflösung (0,93 km) für den sichtbaren Ausschnitt"
+  }
+ },
+ "karten": [
+  {
+   "id": "laea",
+   "name_de": "Ganze Welt flächentreu",
+   "name_en": "Whole world, equal-area",
+   "beschreibung": "Azimutal flächentreu bis zum Gegenpunkt, ganze Erde auf der Platte"
+  },
+  {
+   "id": "abstandstreu",
+   "name_de": "Ganze Welt abstandstreu",
+   "name_en": "Whole world, equidistant",
+   "beschreibung": "Azimutal abstandstreu (wie die Equidistant Map): Ringe zeigen echte Entfernungen von der Mitte"
+  },
+  {
+   "id": "halbkugel",
+   "name_de": "Halbkugel als Globus",
+   "name_en": "Hemisphere, globe view",
+   "beschreibung": "Orthografisch, Ansicht wie ein Globus von außen, Rand gestaucht"
+  },
+  {
+   "id": "halbkugel_flaeche",
+   "name_de": "Halbkugel flächentreu",
+   "name_en": "Hemisphere, equal-area",
+   "beschreibung": "Azimutal flächentreu bis 90° von der Mitte"
+  },
+  {
+   "id": "satellit",
+   "name_de": "Satellitenblick",
+   "name_en": "Satellite view",
+   "beschreibung": "Senkrechte Perspektive aus wählbarer Höhe; je niedriger, desto weniger Erde und desto größer die Mitte",
+   "hoehen_km": [
+    {
+     "km": 1000,
+     "sichtbar_bis_grad": 30,
+     "anteil_erde": 0.07
+    },
+    {
+     "km": 2000,
+     "sichtbar_bis_grad": 40,
+     "anteil_erde": 0.12
+    },
+    {
+     "km": 10000,
+     "sichtbar_bis_grad": 67,
+     "anteil_erde": 0.31
+    },
+    {
+     "km": 36000,
+     "sichtbar_bis_grad": 81,
+     "anteil_erde": 0.42
+    }
+   ],
+   "standard_km": 10000
+  }
+ ],
+ "plakat": {
+  "format": "3:4 hoch",
+  "platte_anteil_breite": 0.86,
+  "hintergrund": "Standard Weiß (ffffff); wahlweise jede Set-Farbe (deren Landfarbe); das Loch zeigt dieselbe Farbe",
+  "schatten": {
+   "versatz": [
+    0.006,
+    0.01
+   ],
+   "weich": 0.014,
+   "deckkraft": 0.28,
+   "hinweis": "ganz leicht nach unten rechts, Licht aus NW"
+  },
+  "loch_relief": {
+   "optionen": [
+    "an",
+    "aus"
+   ],
+   "standard": "an",
+   "name_de": "Relief im Loch",
+   "name_en": "Relief in the hole"
+  },
+  "hintergrund_standard": "ffffff"
+ },
+ "mittelkreis_mischung": {
+  "frei": true,
+  "hinweis": "Land und Wasser frei aus den Set-Farben wählbar (je deren Landfarbe), zwei verschiedene Farben; Schatten in der eigenen Farbe",
+  "licht": 0.3,
+  "schatten_staerke": 0.62,
+  "schreibweise_skript": "land+wasser, z. B. koralle+tuerkis"
+ }
+}

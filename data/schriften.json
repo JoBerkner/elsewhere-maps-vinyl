@@ -1,0 +1,504 @@
+{
+ "titel": {
+  "funky_monoton": {
+   "art": "funky",
+   "name": "Monoton",
+   "titel": {
+    "datei": "Monoton-Regular.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": true,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "funky_shrikhand": {
+   "art": "funky",
+   "name": "Shrikhand",
+   "titel": {
+    "datei": "Shrikhand-Regular.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "funky_knewave": {
+   "art": "funky",
+   "name": "Knewave",
+   "titel": {
+    "datei": "Knewave-Regular.otf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "łŁ",
+   "fehlt_unter": ""
+  },
+  "funky_sniglet": {
+   "art": "funky",
+   "name": "Sniglet",
+   "titel": {
+    "datei": "Sniglet-Regular.otf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "·łŁ",
+   "fehlt_unter": ""
+  },
+  "funky_danfo": {
+   "art": "funky",
+   "name": "Danfo",
+   "titel": {
+    "datei": "Danfo-Variable.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "funky_oi": {
+   "art": "funky",
+   "name": "Oi",
+   "titel": {
+    "datei": "Oi-Regular.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "funky_flavors": {
+   "art": "funky",
+   "name": "Flavors",
+   "titel": {
+    "datei": "Flavors-Regular.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "funky_sankofa": {
+   "art": "funky",
+   "name": "Sankofa Display",
+   "titel": {
+    "datei": "SankofaDisplay-Regular.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "funky_snowburst": {
+   "art": "funky",
+   "name": "Snowburst One",
+   "titel": {
+    "datei": "SnowburstOne-Regular.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "retro_plexifont": {
+   "art": "retro",
+   "name": "Plexifont",
+   "titel": {
+    "datei": "Plexifont.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "æØ",
+   "fehlt_unter": ""
+  },
+  "retro_zerozero": {
+   "art": "retro",
+   "name": "Zero & Zero Is",
+   "titel": {
+    "datei": "ZeroAndZeroIs.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "retro_fascinate": {
+   "art": "retro",
+   "name": "Fascinate Inline",
+   "titel": {
+    "datei": "FascinateInline-Regular.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "retro_monofett": {
+   "art": "retro",
+   "name": "Monofett",
+   "titel": {
+    "datei": "Monofett-Regular.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "retro_astloch": {
+   "art": "retro",
+   "name": "Astloch",
+   "titel": {
+    "datei": "Astloch-Bold.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "CormorantGaramond.ttf",
+    "gewicht": 500
+   },
+   "gross": false,
+   "fehlt": "šŠžŽłŁ",
+   "fehlt_unter": ""
+  },
+  "sans_jost": {
+   "art": "sans",
+   "name": "Jost",
+   "titel": {
+    "datei": "Jost.ttf",
+    "gewicht": 600
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "sans_bebas": {
+   "art": "sans",
+   "name": "Bebas Neue",
+   "titel": {
+    "datei": "BebasNeue-Regular.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": true,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "sans_nunito": {
+   "art": "sans",
+   "name": "Nunito",
+   "titel": {
+    "datei": "Nunito-Variable.ttf",
+    "gewicht": 800
+   },
+   "unter": {
+    "datei": "Nunito-Variable.ttf",
+    "gewicht": 500
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "sans_quicksand": {
+   "art": "sans",
+   "name": "Quicksand",
+   "titel": {
+    "datei": "Quicksand.ttf",
+    "gewicht": 700
+   },
+   "unter": {
+    "datei": "Quicksand.ttf",
+    "gewicht": 500
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "serif_playfair": {
+   "art": "serif",
+   "name": "Playfair",
+   "titel": {
+    "datei": "PlayfairDisplay.ttf",
+    "gewicht": 700
+   },
+   "unter": {
+    "datei": "PlayfairDisplay.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "serif_cormorant": {
+   "art": "serif",
+   "name": "Cormorant",
+   "titel": {
+    "datei": "CormorantGaramond.ttf",
+    "gewicht": 600
+   },
+   "unter": {
+    "datei": "CormorantGaramond.ttf",
+    "gewicht": 500
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "serif_sinistre": {
+   "art": "serif",
+   "name": "Sinistre",
+   "titel": {
+    "datei": "Sinistre-Bold.otf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Sinistre-Regular.otf",
+    "gewicht": null
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "serif_noto": {
+   "art": "serif",
+   "name": "Noto Serif",
+   "titel": {
+    "datei": "NotoSerif-Bold.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "NotoSerif-Regular.ttf",
+    "gewicht": null
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "serif_mazius": {
+   "art": "serif",
+   "name": "Mazius Display",
+   "titel": {
+    "datei": "MaziusDisplay-Bold.otf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "MaziusDisplay-Regular.otf",
+    "gewicht": null
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "serif_moonless": {
+   "art": "funky",
+   "name": "Moonless SC",
+   "titel": {
+    "datei": "MoonlessSC-Regular.otf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "CormorantGaramond.ttf",
+    "gewicht": 500
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "schreibmaschine": {
+   "art": "typewriter",
+   "name": "Special Elite",
+   "titel": {
+    "datei": "SpecialElite-Regular.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "SpecialElite-Regular.ttf",
+    "gewicht": null
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "handschrift": {
+   "art": "script",
+   "name": "Caveat",
+   "titel": {
+    "datei": "Caveat-VF.ttf",
+    "gewicht": 700
+   },
+   "unter": {
+    "datei": "Caveat-VF.ttf",
+    "gewicht": 500
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "script_dancing": {
+   "art": "script",
+   "name": "Dancing Script",
+   "titel": {
+    "datei": "DancingScript-Variable.ttf",
+    "gewicht": 700
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "script_montez": {
+   "art": "script",
+   "name": "Montez",
+   "titel": {
+    "datei": "Montez-Regular.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "Jost.ttf",
+    "gewicht": 400
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  },
+  "script_ballet": {
+   "art": "script",
+   "name": "Ballet",
+   "titel": {
+    "datei": "Ballet-Variable.ttf",
+    "gewicht": null
+   },
+   "unter": {
+    "datei": "CormorantGaramond.ttf",
+    "gewicht": 500
+   },
+   "gross": false,
+   "fehlt": "",
+   "fehlt_unter": ""
+  }
+ },
+ "unterschrift": {
+  "delafield": {
+   "name": "Mrs Saint Delafield",
+   "datei": "MrsSaintDelafield-Regular.ttf",
+   "gewicht": null,
+   "fehlt": ""
+  },
+  "windsong": {
+   "name": "WindSong",
+   "datei": "WindSong-Regular.ttf",
+   "gewicht": null,
+   "fehlt": ""
+  },
+  "montez": {
+   "name": "Montez",
+   "datei": "Montez-Regular.ttf",
+   "gewicht": null,
+   "fehlt": ""
+  },
+  "dancing": {
+   "name": "Dancing Script",
+   "datei": "DancingScript-Variable.ttf",
+   "gewicht": 500,
+   "fehlt": ""
+  },
+  "meddon": {
+   "name": "Meddon",
+   "datei": "Meddon-Regular.ttf",
+   "gewicht": null,
+   "fehlt": ""
+  },
+  "bedfort": {
+   "name": "Mr Bedfort",
+   "datei": "MrBedfort-Regular.ttf",
+   "gewicht": null,
+   "fehlt": ""
+  },
+  "ingrid": {
+   "name": "Ingrid Darling",
+   "datei": "IngridDarling-Regular.ttf",
+   "gewicht": null,
+   "fehlt": ""
+  },
+  "festive": {
+   "name": "Festive",
+   "datei": "Festive-Regular.ttf",
+   "gewicht": null,
+   "fehlt": ""
+  },
+  "comforter": {
+   "name": "Comforter Brush",
+   "datei": "ComforterBrush-Regular.ttf",
+   "gewicht": null,
+   "fehlt": ""
+  }
+ },
+ "variabel": [
+  "Caveat-VF.ttf",
+  "CormorantGaramond.ttf",
+  "DancingScript-Variable.ttf",
+  "Jost.ttf",
+  "Nunito-Variable.ttf",
+  "PlayfairDisplay.ttf",
+  "Quicksand.ttf"
+ ]
+}
