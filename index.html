@@ -8,7 +8,7 @@
 <title>Vinyl Music Map · Elsewhere Maps</title>
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="style.css?v=20261228p">
+<link rel="stylesheet" href="style.css?v=20261229a">
 </head>
 <body>
 <button class="musik-knopf" id="musik" aria-pressed="false"><svg class="platte" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1d1b19"/><circle cx="12" cy="12" r="8.6" fill="none" stroke="#3a3632" stroke-width=".6"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#3a3632" stroke-width=".6"/><path d="M4.2 7.5A9 9 0 0 1 9 3.5" fill="none" stroke="#8a847c" stroke-width="1" stroke-linecap="round"/><circle cx="12" cy="12" r="4.2" fill="var(--akzent)"/><path d="M12 7.8A4.2 4.2 0 0 1 16.2 12H12z" fill="#fff" opacity=".35"/><circle cx="12" cy="12" r=".9" fill="#1d1b19"/><g class="platte-note"><path d="M12.4 15.4V4.3c2 .7 4.2 2.2 4.6 4.9" fill="none" stroke="#1d1b19" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9.6" cy="15.9" rx="3.2" ry="2.3" transform="rotate(-22 9.6 15.9)" fill="#1d1b19" stroke="#1d1b19" stroke-width="1.1"/><path d="M12.4 15.4V4.3c2 .7 4.2 2.2 4.6 4.9" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9.6" cy="15.9" rx="3.2" ry="2.3" transform="rotate(-22 9.6 15.9)" fill="#fff"/></g></svg><span id="musik-text"></span></button>
@@ -143,7 +143,7 @@
       <button class="feld-kopf"><i class="ind"></i><b data-t="anordnung_l"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
       <div class="feld-inhalt"><div class="wahl bild quer" id="anordnung-wahl">
         <button data-wert="laecheln"><img src="img/optionen/anordnung_laecheln.jpg" alt="" loading="lazy" width="600" height="407"><span data-t="anordnung_laecheln"></span><small data-t="anordnung_laecheln_info"></small></button>
-        <button data-wert="bogen"><img src="img/optionen/anordnung_bogen.jpg" alt="" loading="lazy" width="600" height="407"><span data-t="anordnung_bogen"></span><small data-t="anordnung_bogen_info"></small></button>
+        <button data-wert="bogen"><img src="img/optionen/anordnung_bogen.jpg?v=2" alt="" loading="lazy" width="600" height="407"><span data-t="anordnung_bogen"></span><small data-t="anordnung_bogen_info"></small></button>
         <button data-wert="ecken"><img src="img/optionen/anordnung_ecken.jpg" alt="" loading="lazy" width="600" height="407"><span data-t="anordnung_ecken"></span><small data-t="anordnung_ecken_info"></small></button>
         <button data-wert="gleich"><img src="img/optionen/anordnung_gleich.jpg?v=2" alt="" loading="lazy" width="600" height="407"><span data-t="anordnung_gleich"></span><small data-t="anordnung_gleich_info"></small></button></div></div>
     </div>
@@ -244,6 +244,7 @@
     <div class="feldbox" data-feld="titelstil">
       <button class="feld-kopf"><i class="ind"></i><b data-t="f_titelstil"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
       <div class="feld-inhalt">
+        <div class="mini-vorschau" data-mv="titel" hidden><canvas></canvas></div>
         <p class="hilfe" data-t="titelstil_hilfe"></p>
         <div class="reiter" role="tablist" id="titel-reiter"><button role="tab" data-reiter="titel" aria-selected="true" data-t="reiter_titel"></button><button role="tab" data-reiter="unter" aria-selected="false" data-t="reiter_unter"></button></div>
         <div class="reiter-seite" data-seite="titel">
@@ -277,6 +278,7 @@
     <div class="feldbox" data-feld="sigstil">
       <button class="feld-kopf"><i class="ind"></i><b data-t="f_sigstil"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
       <div class="feld-inhalt">
+        <div class="mini-vorschau" data-mv="sig" hidden><canvas></canvas></div>
         <p class="hilfe" data-t="sigstil_hilfe"></p>
         <p class="mini-titel" data-t="sig_schrift_l"></p><div class="schriften sig" id="sig-schriften"></div>
         <div class="stil">
@@ -302,11 +304,14 @@
 
 
   <footer class="nav"><button class="knopf leise" id="zurueck" data-t="zurueck"></button><span class="nav-hinweis" id="nav-hinweis"></span><span class="weiter-huelle" id="weiter-huelle"><button class="knopf haupt" id="weiter"></button><span class="weiter-tip" id="weiter-tip" role="tooltip"></span></span></footer>
+  <p class="recht-links nur-handy"><a href="https://elsewhere-maps.com/imprint.html" target="_blank" rel="noopener" data-t="impressum"></a><a href="https://elsewhere-maps.com/privacy.html#vinyl" target="_blank" rel="noopener" data-t="datenschutz"></a><button type="button" class="hw-oeffnen" data-t="hw_link"></button></p>
 </section>
 
+<div class="vorschau-platz" id="vorschau-platz" hidden></div>
+<button class="vorschau-schwebe" id="vorschau-schwebe" type="button" hidden aria-pressed="false" data-t-title="v_zeigen"><svg class="auge" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="zu" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
 <aside class="vorschau" id="vorschau">
   <div class="vorschau-leiste">
-    <div class="segment klein" id="ansicht"><button data-ansicht="plakat" data-t="v_plakat"></button><button data-ansicht="platte" data-t="v_platte"></button></div>
+    <div class="segment klein" id="ansicht"><button data-ansicht="plakat" data-t-title="v_plakat"><svg class="ans-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10.5" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 17.5h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-t="v_plakat"></span></button><button data-ansicht="platte" data-t-title="v_platte"><svg class="ans-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/></svg><span data-t="v_platte"></span></button></div>
     <button class="knopf mini karte-bewegen" id="karte-bewegen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="karte-bewegen-text"></span></button>
     <button class="knopf mini karte-bewegen" id="ganz-raus" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.5h6M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-t="ganz_raus"></span></button>
     <span class="info-bubble vorschau-info" tabindex="0" role="button" aria-describedby="vb-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-t="vb_titel"></span><span class="ib-tip" id="vb-tip" role="tooltip"><span class="vb-absatz" data-t="vb_text"></span><ul><li data-t="vb_1"></li><li data-t="vb_2"></li><li data-t="vb_3"></li></ul><span class="vb-absatz" data-t="vb_schluss"></span></span></span>
@@ -314,8 +319,7 @@
   </div>
   <div class="noten-ring" id="noten-ring" hidden></div>
   <div class="buehne" id="buehne"><canvas id="plakat"></canvas><div class="pick-hinweis" id="pick-hinweis"></div></div>
-  <p class="hilfe mitte" id="vorschau-hinweis"></p>
-  <p class="recht-links"><a href="https://elsewhere-maps.com/imprint.html" target="_blank" rel="noopener" data-t="impressum"></a><a href="https://elsewhere-maps.com/privacy.html#vinyl" target="_blank" rel="noopener" data-t="datenschutz"></a><button type="button" class="hw-oeffnen" data-t="hw_link"></button></p>
+  <p class="recht-links nicht-handy"><a href="https://elsewhere-maps.com/imprint.html" target="_blank" rel="noopener" data-t="impressum"></a><a href="https://elsewhere-maps.com/privacy.html#vinyl" target="_blank" rel="noopener" data-t="datenschutz"></a><button type="button" class="hw-oeffnen" data-t="hw_link"></button></p>
 </aside>
 </main>
 
@@ -508,9 +512,9 @@
 </div>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="karte.js?v=20261228p"></script>
-<script src="plakat.js?v=20261228p"></script>
-<script src="suche.js?v=20261228p"></script>
-<script src="app.js?v=20261228p"></script>
+<script src="karte.js?v=20261229a"></script>
+<script src="plakat.js?v=20261229a"></script>
+<script src="suche.js?v=20261229a"></script>
+<script src="app.js?v=20261229a"></script>
 </body>
 </html>
