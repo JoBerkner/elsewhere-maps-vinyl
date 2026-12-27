@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.deezer.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.mzstatic.com https://tile.openstreetmap.org; connect-src 'self' https://open.spotify.com https://www.youtube.com https://soundcloud.com https://itunes.apple.com https://musicbrainz.org https://photon.komoot.io https://*.functions.fnc.fr-par.scw.cloud">
 <title>Vinyl Music Map · Elsewhere Maps</title>
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="style.css?v=20261229d">
+<link rel="stylesheet" href="style.css?v=20261229g">
 </head>
 <body>
 <button class="musik-knopf" id="musik" aria-pressed="false"><svg class="platte" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1d1b19"/><circle cx="12" cy="12" r="8.6" fill="none" stroke="#3a3632" stroke-width=".6"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#3a3632" stroke-width=".6"/><path d="M4.2 7.5A9 9 0 0 1 9 3.5" fill="none" stroke="#8a847c" stroke-width="1" stroke-linecap="round"/><circle cx="12" cy="12" r="4.2" fill="var(--akzent)"/><path d="M12 7.8A4.2 4.2 0 0 1 16.2 12H12z" fill="#fff" opacity=".35"/><circle cx="12" cy="12" r=".9" fill="#1d1b19"/><g class="platte-note"><path d="M12.4 15.4V4.3c2 .7 4.2 2.2 4.6 4.9" fill="none" stroke="#1d1b19" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9.6" cy="15.9" rx="3.2" ry="2.3" transform="rotate(-22 9.6 15.9)" fill="#1d1b19" stroke="#1d1b19" stroke-width="1.1"/><path d="M12.4 15.4V4.3c2 .7 4.2 2.2 4.6 4.9" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9.6" cy="15.9" rx="3.2" ry="2.3" transform="rotate(-22 9.6 15.9)" fill="#fff"/></g></svg><span id="musik-text"></span></button>
@@ -121,8 +120,8 @@
       <div class="feld-inhalt">
         <p class="mini-titel" data-t="unten_l"></p>
         <div class="wahl bild quer" id="unten-wahl">
-        <button data-wert="qr"><img src="img/optionen/unten_qr.jpg?v=6" alt="" loading="lazy" width="600" height="407"><span data-t="unten_qr"></span><small data-t="unten_qr_info"></small></button>
-        <button data-wert="liste"><img src="img/optionen/unten_liste.jpg?v=6" alt="" loading="lazy" width="600" height="407"><span data-t="unten_liste"></span><small data-t="unten_liste_info"></small></button></div>
+        <button data-wert="qr"><img src="img/optionen/unten_qr.jpg?v=7" alt="" loading="lazy" width="600" height="407"><span data-t="unten_qr"></span><small data-t="unten_qr_info"></small></button>
+        <button data-wert="liste"><img src="img/optionen/unten_liste.jpg?v=7" alt="" loading="lazy" width="600" height="407"><span data-t="unten_liste"></span><small data-t="unten_liste_info"></small></button></div>
         <div id="unten-bereich">
             <p class="hilfe" id="unten-hilfe"></p>
             <p class="hinweis-box knapp" id="qr-hinweis" data-t="qr_hinweis"></p>
@@ -151,7 +150,7 @@
       <button class="feld-kopf"><i class="ind"></i><b data-t="f_legende"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
       <div class="feld-inhalt">
         <p class="hilfe" data-t="legende_wahl_hilfe"></p>
-        <figure class="legende-bsp"><img src="img/intro/legende_bsp.jpg?v=6" data-sprachbild="img/intro/legende_bsp" alt="" width="886" height="262" loading="lazy"><figcaption data-t="legende_bsp"></figcaption></figure>
+        <figure class="legende-bsp"><img src="img/intro/legende_bsp.jpg?v=7" data-sprachbild="img/intro/legende_bsp" alt="" width="886" height="262" loading="lazy"><figcaption data-t="legende_bsp"></figcaption></figure>
         <div class="wahl" id="legende-wahl"><button data-wert="ja" data-t="legende_ja"></button><button data-wert="nein" data-t="legende_nein"></button></div>
         <p class="hinweis-box knapp" data-t="legende_schritt4b"></p>
       </div>
@@ -177,7 +176,7 @@
     <div class="feldbox" data-feld="gravur">
       <button class="feld-kopf"><i class="ind"></i><b data-t="f_gravur"></b><span class="feld-wert"></span><span class="pfeil"></span></button>
       <div class="feld-inhalt">
-        <figure class="gravur-bild"><img src="img/gravur_beispiel.jpg?v=6" alt="" width="640" height="276"><figcaption data-t="gravur_bild"></figcaption></figure>
+        <figure class="gravur-bild"><img src="img/gravur_beispiel.jpg?v=7" alt="" width="640" height="276"><figcaption data-t="gravur_bild"></figcaption></figure>
         <p class="hilfe" data-t="gravur_erklaerung"></p>
         <p class="hilfe" data-t="gravur_hilfe"></p>
         <div class="feld"><input id="txt-gravur" maxlength="20"><small class="rest oben" data-fuer="txt-gravur"></small></div>
@@ -328,7 +327,7 @@
     <button class="modal-zu" id="intro-zu" aria-label="close">✕</button>
     <div class="intro-seite" data-seite="-1">
       <div class="willkommen">
-        <div class="wk-stapel wk-anim" id="wk-stapel"><img class="wk-plakat hinten-l" src="img/beispiele/10.jpg?v=6" alt="" width="660" height="880"><img class="wk-plakat hinten-r" src="img/beispiele/05.jpg?v=6" alt="" width="660" height="880"><img class="wk-plakat vorn" src="img/beispiele/07.jpg?v=6" alt="" width="660" height="880"><div class="wk-szene wk-nah" aria-hidden="true"><div class="nah-ebene"><div class="nah-kipp"><div class="nah-dreh"><img class="nah-ganz" data-src="img/willkommen/platte_ganz.jpg?v=2" alt=""><img class="nah-platte" data-src="img/willkommen/platte.jpg?v=3" alt=""></div></div></div><div class="nah-ebene unscharf"><div class="nah-kipp"><div class="nah-dreh"><img class="nah-ganz" data-src="img/willkommen/platte_ganz.jpg?v=2" alt=""><img class="nah-platte" data-src="img/willkommen/platte.jpg?v=3" alt=""></div></div></div><div class="nah-ebene unscharf2"><div class="nah-kipp"><div class="nah-dreh"><img class="nah-ganz" data-src="img/willkommen/platte_ganz.jpg?v=2" alt=""><img class="nah-platte" data-src="img/willkommen/platte.jpg?v=3" alt=""></div></div></div></div><div class="wk-szene wk-wand" aria-hidden="true"><img data-src="img/willkommen/wand.jpg?v=2" alt=""></div></div>
+        <div class="wk-stapel wk-anim" id="wk-stapel"><img class="wk-plakat hinten-l" src="img/beispiele/10.jpg?v=7" alt="" width="660" height="880"><img class="wk-plakat hinten-r" src="img/beispiele/05.jpg?v=7" alt="" width="660" height="880"><img class="wk-plakat vorn" src="img/beispiele/07.jpg?v=7" alt="" width="660" height="880"><div class="wk-szene wk-nah" aria-hidden="true"><div class="nah-ebene"><div class="nah-kipp"><div class="nah-dreh"><img class="nah-ganz" data-src="img/willkommen/platte_ganz.jpg?v=2" alt=""><img class="nah-platte" data-src="img/willkommen/platte.jpg?v=3" alt=""></div></div></div><div class="nah-ebene unscharf"><div class="nah-kipp"><div class="nah-dreh"><img class="nah-ganz" data-src="img/willkommen/platte_ganz.jpg?v=2" alt=""><img class="nah-platte" data-src="img/willkommen/platte.jpg?v=3" alt=""></div></div></div><div class="nah-ebene unscharf2"><div class="nah-kipp"><div class="nah-dreh"><img class="nah-ganz" data-src="img/willkommen/platte_ganz.jpg?v=2" alt=""><img class="nah-platte" data-src="img/willkommen/platte.jpg?v=3" alt=""></div></div></div></div><div class="wk-szene wk-wand" aria-hidden="true"><img data-src="img/willkommen/wand.jpg?v=2" alt=""></div></div>
         <div class="wk-text">
           <h2 data-t="wk_h"></h2>
           <div class="wk-ich"><img src="img/ich.jpg" alt="" width="64" height="64"><p data-t="wk_ich" data-fett="Vinyl Music Map"></p></div>
@@ -351,13 +350,13 @@
             <div class="sk-folie"><div class="sk-kopf"><i>1</i><div><b data-t="s_karte"></b><p data-t="sk_1"></p></div></div>
               <div class="sk-bilder paare"><figure class="paar"><img src="img/intro/k_mitte.jpg" alt="" loading="lazy"><b class="marke-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="currentColor"/><circle cx="12" cy="10" r="2.4" fill="#fff"/></svg><span data-t="skb_eu"></span></b><b class="marke-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="currentColor"/><circle cx="12" cy="10" r="2.4" fill="#fff"/></svg><span data-t="skb_ny"></span></b><figcaption data-t="skb_mitte"></figcaption></figure><figure class="paar"><img src="img/intro/k_zoom.jpg" alt="" loading="lazy"><b class="marke-l"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>1×</span></b><b class="marke-r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>6×</span></b><figcaption data-t="skb_zoom"></figcaption></figure></div></div>
             <div class="sk-folie"><div class="sk-kopf"><i>2</i><div><b data-t="s_songs"></b><p data-t="sk_2"></p></div></div>
-              <div class="sk-bilder"><figure><img src="img/intro/o_nah.jpg?v=6" alt="" loading="lazy"><figcaption data-t="skb_orte"></figcaption></figure><figure><img src="img/intro/o_routen.jpg?v=6" alt="" loading="lazy"><figcaption data-t="skb_routen"></figcaption></figure></div></div>
+              <div class="sk-bilder"><figure><img src="img/intro/o_nah.jpg?v=7" alt="" loading="lazy"><figcaption data-t="skb_orte"></figcaption></figure><figure><img src="img/intro/o_routen.jpg?v=7" alt="" loading="lazy"><figcaption data-t="skb_routen"></figcaption></figure></div></div>
             <div class="sk-folie"><div class="sk-kopf"><i>3</i><div><b data-t="s_texte"></b><p data-t="sk_4"></p></div></div>
-              <div class="sk-bilder text-folie"><figure><img src="img/intro/t_01.jpg?v=6" alt="" loading="lazy"><figcaption data-t="skb_t1"></figcaption></figure><figure><img src="img/gravur_beispiel.jpg?v=6" alt="" loading="lazy"><figcaption data-t="skb_gravur"></figcaption></figure><figure class="breit"><img src="img/intro/o_unten.jpg?v=6" alt="" loading="lazy"><figcaption data-t="skb_unten"></figcaption></figure></div></div>
+              <div class="sk-bilder text-folie"><figure><img src="img/intro/t_01.jpg?v=7" alt="" loading="lazy"><figcaption data-t="skb_t1"></figcaption></figure><figure><img src="img/gravur_beispiel.jpg?v=7" alt="" loading="lazy"><figcaption data-t="skb_gravur"></figcaption></figure><figure class="breit"><img src="img/intro/o_unten.jpg?v=7" alt="" loading="lazy"><figcaption data-t="skb_unten"></figcaption></figure></div></div>
             <div class="sk-folie"><div class="sk-kopf"><i>4</i><div><b data-t="s_farben"></b><p data-t="sk_3"></p></div></div>
               <div class="sk-bilder zwei"><figure><img src="img/optionen/faerben_split.jpg" alt="" loading="lazy"><figcaption data-t="skb_fsplit"></figcaption></figure><figure><img src="img/optionen/mitte_split.jpg" alt="" loading="lazy"><figcaption data-t="skb_msplit"></figcaption></figure></div><div class="sk-bilder plakat-zeile"><figure><img src="img/optionen/plakat_hg_split.jpg" alt="" loading="lazy" width="600" height="800"><figcaption data-t="skb_hsplit"></figcaption></figure></div></div>
             <div class="sk-folie"><div class="sk-kopf"><i>5</i><div><b data-t="s_pruefen"></b><p data-t="sk_5"></p></div></div>
-              <div class="sk-bilder"><figure><img src="img/intro/p_liste.jpg?v=6" alt="" loading="lazy"><figcaption data-t="skb_pruef"></figcaption></figure><figure><img src="img/intro/p_code.jpg?v=6" alt="" loading="lazy"><figcaption data-t="skb_code"></figcaption></figure></div></div>
+              <div class="sk-bilder"><figure><img src="img/intro/p_liste.jpg?v=7" alt="" loading="lazy"><figcaption data-t="skb_pruef"></figcaption></figure><figure><img src="img/intro/p_code.jpg?v=7" alt="" loading="lazy"><figcaption data-t="skb_code"></figcaption></figure></div></div>
           </div></div>
           <button class="sk-pfeil" data-sk-schritt="1" aria-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
@@ -375,13 +374,13 @@
       <div class="weg-inhalt" data-weg="a">
         <ol class="ablauf"><li data-t="i2_a1"></li><li data-t="i2_a2"></li><li><span data-t="i2_a3"></span> <span class="info-bubble" tabindex="0" role="button" aria-describedby="etsy-tip"><span class="ib-zeichen">i</span><span data-t="warum_etsy"></span><span class="ib-tip" id="etsy-tip" role="tooltip" data-t="i2_etsy"></span></span></li><li data-t="i2_a4"></li></ol>
         <div class="weg-bilder">
-          <figure><img src="img/intro/p_code.jpg?v=6" alt="" loading="lazy"><figcaption data-t="i2_bild_code"></figcaption></figure>
+          <figure><img src="img/intro/p_code.jpg?v=7" alt="" loading="lazy"><figcaption data-t="i2_bild_code"></figcaption></figure>
           <figure><img src="img/intro/etsy_personalisierung.jpg" alt="" loading="lazy"><figcaption data-t="i2_bild_etsy"></figcaption></figure>
         </div>
       </div>
       <div class="weg-inhalt" data-weg="b" hidden>
         <ol class="ablauf"><li data-t="i2_b1"></li><li data-t="i2_b2"></li><li data-t="i2_b3"></li></ol>
-        <div class="weg-bilder"><figure><img src="img/intro/p_nr.jpg?v=6" alt="" loading="lazy"><figcaption data-t="i2_bild_nr"></figcaption></figure></div>
+        <div class="weg-bilder"><figure><img src="img/intro/p_nr.jpg?v=7" alt="" loading="lazy"><figcaption data-t="i2_bild_nr"></figcaption></figure></div>
       </div>
       <p class="hinweis-box"><span data-t="i2_nur_wuensche"></span></p>
     </div>
@@ -419,8 +418,8 @@
     <button class="modal-zu" id="gs-info-zu" aria-label="close">✕</button>
     <h2 data-t="gs_titel"></h2>
     <div class="gs-bsp">
-      <figure><img src="img/intro/gruppe_bsp.jpg?v=6" alt="" width="400" height="500" loading="lazy"><div class="gs-legende"><span data-t="gs_legende"></span><img src="img/intro/gruppe_legende.jpg?v=6" data-sprachbild="img/intro/gruppe_legende" alt="" loading="lazy"></div><figcaption><b data-t="zu_gruppe"></b><span data-t="gs_gruppe"></span></figcaption></figure>
-      <figure><img src="img/intro/sequenz_bsp.jpg?v=6" alt="" width="400" height="501" loading="lazy"><div class="gs-legende"><span data-t="gs_legende"></span><img src="img/intro/sequenz_legende.jpg?v=6" data-sprachbild="img/intro/sequenz_legende" alt="" loading="lazy"></div><figcaption><b data-t="zu_seq"></b><span data-t="gs_seq"></span></figcaption></figure>
+      <figure><img src="img/intro/gruppe_bsp.jpg?v=7" alt="" width="400" height="500" loading="lazy"><div class="gs-legende"><span data-t="gs_legende"></span><img src="img/intro/gruppe_legende.jpg?v=7" data-sprachbild="img/intro/gruppe_legende" alt="" loading="lazy"></div><figcaption><b data-t="zu_gruppe"></b><span data-t="gs_gruppe"></span></figcaption></figure>
+      <figure><img src="img/intro/sequenz_bsp.jpg?v=7" alt="" width="400" height="501" loading="lazy"><div class="gs-legende"><span data-t="gs_legende"></span><img src="img/intro/sequenz_legende.jpg?v=7" data-sprachbild="img/intro/sequenz_legende" alt="" loading="lazy"></div><figcaption><b data-t="zu_seq"></b><span data-t="gs_seq"></span></figcaption></figure>
     </div>
     <p class="hilfe" data-t="gs_beides"></p>
     <div class="modal-fuss"><span></span><button class="knopf haupt" id="gs-info-ok" data-t="gs_ok"></button></div>
@@ -512,9 +511,9 @@
 </div>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="karte.js?v=20261229d"></script>
-<script src="plakat.js?v=20261229d"></script>
-<script src="suche.js?v=20261229d"></script>
-<script src="app.js?v=20261229d"></script>
+<script src="karte.js?v=20261229g"></script>
+<script src="plakat.js?v=20261229g"></script>
+<script src="suche.js?v=20261229g"></script>
+<script src="app.js?v=20261229g"></script>
 </body>
 </html>
